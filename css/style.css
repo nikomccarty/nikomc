@@ -548,13 +548,6 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 
 .post-body figure { margin: 2rem 0; }
 
-.subscribe-embed {
-  display: flex;
-  justify-content: center;
-  margin: 2.5rem 0;
-}
-.subscribe-embed iframe { max-width: 100%; }
-
 .post-body figcaption {
   text-align: center;
   font-size: 0.75rem;
@@ -788,74 +781,93 @@ iframe.goog-te-banner-frame,
 
 /* ============================================================
    Buttondown signup form
+   Red and paper tones match the emails and buttondown.com/nikomc
    ============================================================ */
-.bd-form {
-  margin: 2.5rem 0;
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  background: var(--interactive-bg, #fafafa);
+:root {
+  --bd-red:    #e3120b;
+  --bd-panel:  #f7f4ec;
+  --bd-rule:   #dad5c8;
+  --bd-field:  #ffffff;
 }
 
-.bd-form p.bd-label {
-  font-size: 0.78rem;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  margin-bottom: 0.9rem;
+[data-theme="dark"] {
+  --bd-panel:  #23211e;
+  --bd-rule:   #4a463f;
+  --bd-field:  #191816;
 }
+
+.bd-form {
+  margin: 2.5rem 0;
+  padding: 1.35rem 1.5rem 1.5rem;
+  border-top: 3px solid var(--bd-red);
+  background: var(--bd-panel);
+  font-family: var(--font-serif);
+}
+
+.bd-form .bd-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.bd-form .bd-note {
+  margin: 0.2rem 0 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+[data-theme="dark"] .bd-form .bd-note { color: #a8a39a; }
 
 .bd-form .bd-row {
   display: flex;
-  gap: 0.6rem;
-  align-items: center;
+  gap: 0.5rem;
+  max-width: 30rem;
+}
+
+.bd-form input[type="email"],
+.bd-form button {
+  height: 2.6rem;
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .bd-form input[type="email"] {
-  font-family: var(--font-prose);
-  font-size: 0.85rem;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 0.42rem 0.65rem;
-  flex: 1 1 200px;
+  flex: 1 1 auto;
   min-width: 0;
+  padding: 0 0.8rem;
+  border: 1px solid var(--bd-rule);
+  background: var(--bd-field);
   color: var(--text);
-  background: var(--bg);
-  outline: none;
 }
 
-.bd-form input[type="email"]:focus { border-color: var(--muted); }
+.bd-form input[type="email"]::placeholder { color: var(--muted); opacity: 1; }
+[data-theme="dark"] .bd-form input[type="email"]::placeholder { color: #a8a39a; }
 
-.bd-form input[type="submit"] {
-  font-family: var(--font-prose);
-  font-size: 0.85rem;
-  background: var(--text);
-  color: var(--bg);
-  border: 1px solid var(--text);
-  border-radius: 2px;
-  padding: 0.42rem 1rem;
+.bd-form button {
+  flex: 0 0 auto;
+  padding: 0 1.3rem;
+  border: 0;
+  background: var(--bd-red);
+  color: #ffffff;
+  font-weight: bold;
   cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.15s;
 }
 
-.bd-form input[type="submit"]:hover {
-  background: #333;
-  border-color: #333;
-}
+.bd-form button:hover { background: #b80e08; }
 
-/* Footer variant */
-.bd-form.bd-form--footer {
-  margin: 0;
-  padding: 1.2rem 0;
-  border: none;
-  background: transparent;
-  border-bottom: 1px solid var(--border);
+.bd-form input[type="email"]:focus-visible,
+.bd-form button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
-
-.bd-form.bd-form--footer .bd-label { margin-bottom: 0.7rem; }
 
 /* ============================================================
    Footer
@@ -1192,9 +1204,10 @@ footer a:hover { text-decoration: underline; }
     padding-top: 0.1em;
   }
 
-  /* Buttondown form: stack on mobile */
-  .bd-form .bd-row { flex-direction: column; align-items: stretch; }
-  .bd-form input[type="submit"] { width: 100%; }
+  /* Buttondown form: 1rem (17px) text stops iPhones zooming in on tap */
+  .bd-form { padding: 1.2rem 1.1rem 1.3rem; }
+  .bd-form .bd-row { max-width: none; }
+  .bd-form input[type="email"], .bd-form button { height: 2.8rem; font-size: 1rem; }
 
   /* Post list */
   .post-list li { flex-wrap: wrap; gap: 0.2rem; }
@@ -1205,6 +1218,8 @@ footer a:hover { text-decoration: underline; }
 }
 
 @media (max-width: 480px) {
+  .bd-form .bd-row { flex-direction: column; }
+  .bd-form input[type="email"], .bd-form button { flex: none; width: 100%; }
   .link-grid { grid-template-columns: 1fr; }
 }
 
