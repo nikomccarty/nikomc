@@ -1,173 +1,172 @@
 #!/usr/bin/env python3
-"""Generate feed.xml from essays/*.html files.
+"""Generate feed.xml from the archive list in essays.html.
 
-Run: python3 generate-feed.py
-Dates are read from <meta name="post-date"> in each essay, falling back
-to the date shown in essays.html / shortform.html post lists.
+Netlify runs this on every deploy (see netlify.toml), so the feed always
+matches the archive. To run it by hand: python3 generate-feed.py
+
+Titles, dates and order come from essays.html. Each item carries the full
+essay, with margin notes turned into numbered notes at the end. Emails that
+exist only on Buttondown are added when the feed is requested, by
+netlify/edge-functions/feed.js.
 """
 
-import os
+import html
 import re
-import html as html_mod
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
-from typing import Optional
+from urllib.parse import urljoin
 
 SITE_URL = "https://nikomc.com"
 FEED_TITLE = "Niko McCarty"
 FEED_DESCRIPTION = "Writing on biology."
-AUTHOR_NAME = "Niko McCarty"
-AUTHOR_EMAIL = "nsmccarty3@gmail.com"
+AUTHOR = "nsmccarty3@gmail.com (Niko McCarty)"
 
-BASE = Path(__file__).parent
-ESSAYS_DIR = BASE / "essays"
-FEED_PATH = BASE / "feed.xml"
-
-
-def scrape_tag(content: str, tag: str, attr: Optional[str] = None, attr_val: Optional[str] = None) -> str:
-    """Return first match of a tag's text content, or an attribute value."""
-    if attr and attr_val:
-        pattern = rf'<{tag}[^>]*{attr}=["\']([^"\']*{attr_val}[^"\']*)["\'][^>]*content=["\']([^"\']*)["\']'
-        m = re.search(pattern, content, re.IGNORECASE)
-        if m:
-            return m.group(2)
-        pattern = rf'<{tag}[^>]*content=["\']([^"\']*)["\'][^>]*{attr}=["\'][^"\']*{attr_val}[^"\']*["\']'
-        m = re.search(pattern, content, re.IGNORECASE)
-        if m:
-            return m.group(1)
-        return ""
-    pattern = rf'<{tag}[^>]*>(.*?)</{tag}>'
-    m = re.search(pattern, content, re.IGNORECASE | re.DOTALL)
-    return m.group(1).strip() if m else ""
+BASE = Path(__file__).resolve().parent
+VOID = {"area", "br", "col", "embed", "hr", "img", "input", "link", "source", "track", "wbr"}
+SKIP_TAGS = {"script", "style", "form", "input", "button", "canvas", "svg"}
+ENTRY = re.compile(
+    r'<span class="post-date">(\d{4}\.\d{2}\.\d{2})</span>\s*'
+    r'<span class="post-title"><a href="(essays/[^"]+\.html)"[^>]*>(.*?)</a>', re.S)
 
 
-def scrape_meta(content: str, name: str) -> str:
-    # Try name="..." content="..." (double-quote attrs only, to avoid stopping at curly quotes)
-    pattern = rf'<meta\s+name="{re.escape(name)}"\s+content="([^"]*)"'
-    m = re.search(pattern, content, re.IGNORECASE)
-    if m:
-        return m.group(1)
-    pattern = rf'<meta\s+content="([^"]*)"\s+name="{re.escape(name)}"'
-    m = re.search(pattern, content, re.IGNORECASE)
-    return m.group(1) if m else ""
+class EssayBody(HTMLParser):
+    """Copy the HTML inside <div class="post-body">, minus page-only parts."""
+
+    def __init__(self, page_url):
+        super().__init__(convert_charrefs=False)
+        self.page_url = page_url
+        self.stack = []      # open tags inside .post-body, as (tag, mode)
+        self.inside = False
+        self.body, self.notes, self.refs = [], [], 0
+
+    def mode(self):
+        return self.stack[-1][1] if self.stack else "keep"
+
+    def emit(self, text):
+        if not self.inside or self.mode() == "skip":
+            return
+        (self.notes[-1] if self.mode() == "note" else self.body).append(text)
+
+    def handle_starttag(self, tag, attrs):
+        classes = (dict(attrs).get("class") or "").split()
+        if not self.inside:
+            self.inside = "post-body" in classes
+            return
+        mode, shown = self.mode(), True
+        if mode != "skip":
+            if "sn-toggle" in classes:
+                self.refs += 1
+                self.emit(f"<sup>[{self.refs}]</sup>")
+                mode = "skip"
+            elif "sidenote" in classes:
+                self.notes.append([])
+                mode, shown = "note", False
+            elif "interactive" in classes:
+                self.emit(f'<p><a href="{self.page_url}"><em>See the interactive figure on nikomc.com</em></a></p>')
+                mode = "skip"
+            elif tag in SKIP_TAGS:
+                mode = "skip"
+        if mode != "skip" and shown:
+            self.emit(self.absolute(self.get_starttag_text()))
+        if tag not in VOID:
+            self.stack.append((tag, mode))
+
+    def handle_startendtag(self, tag, attrs):
+        if self.inside and tag not in SKIP_TAGS:
+            self.emit(self.absolute(self.get_starttag_text()))
+
+    def handle_endtag(self, tag):
+        if not self.inside or tag in VOID:
+            return
+        if not self.stack:           # the </div> that closes .post-body
+            self.inside = False
+            return
+        if tag not in [t for t, _ in self.stack]:
+            return
+        while self.stack:
+            open_tag, mode = self.stack[-1]
+            parent = self.stack[-2][1] if len(self.stack) > 1 else "keep"
+            if mode == parent:       # not the outer tag of a skipped part or a note
+                self.emit(f"</{open_tag}>")
+            self.stack.pop()
+            if open_tag == tag:
+                break
+
+    def handle_data(self, data):
+        self.emit(data)
+
+    def handle_entityref(self, name):
+        self.emit(f"&{name};")
+
+    def handle_charref(self, name):
+        self.emit(f"&#{name};")
+
+    def absolute(self, tag_text):
+        tag_text = re.sub(r'\b(href|src|poster)="([^"]*)"',
+                          lambda m: f'{m[1]}="{urljoin(self.page_url, m[2])}"', tag_text)
+        return re.sub(r'\s(?:class|id|style|onclick|loading)="[^"]*"', "", tag_text)
+
+    def result(self):
+        text = "".join(self.body)
+        if self.notes:
+            items = "".join(f"<li>{''.join(n).strip()}</li>" for n in self.notes)
+            text += f"<hr><h3>Notes</h3><ol>{items}</ol>"
+        return re.sub(r"\n\s*\n+", "\n", text).strip()
 
 
-def build_date_index() -> dict[str, str]:
-    """Build slug -> YYYY.MM.DD date from essays.html and shortform.html."""
-    index: dict[str, str] = {}
-    for page in ["essays.html", "shortform.html"]:
-        path = BASE / page
-        if not path.exists():
-            continue
-        content = path.read_text(encoding="utf-8")
-        # Match: <span class="post-date">YYYY.MM.DD</span> ... href="essays/slug.html"
-        items = re.findall(
-            r'<span class="post-date">(\d{4}\.\d{2}\.\d{2})</span>.*?href="essays/([^"]+\.html)"',
-            content, re.DOTALL
-        )
-        for date_str, slug_file in items:
-            slug = slug_file.replace(".html", "")
-            index[slug] = date_str
-    return index
+def plain(fragment):
+    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
 
 
-def parse_date(date_str: str) -> datetime:
-    """Parse YYYY.MM.DD or YYYY-MM-DD into a UTC datetime."""
-    date_str = date_str.replace(".", "-")
-    return datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+def meta_description(page):
+    m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', page)
+    return html.unescape(m[1]) if m else ""
 
 
-def rfc822(dt: datetime) -> str:
+def rfc822(dt):
     return dt.strftime("%a, %d %b %Y %H:%M:%S +0000")
 
 
-def collect_posts(date_index: dict[str, str]) -> list[dict]:
-    posts = []
-    for html_file in sorted(ESSAYS_DIR.glob("*.html")):
-        if html_file.name.startswith("_"):
-            continue
-        content = html_file.read_text(encoding="utf-8")
-
-        title_raw = scrape_tag(content, "title")
-        title = re.sub(r"\s*—\s*Niko McCarty$", "", title_raw).strip()
-        if not title:
-            continue
-
-        description = scrape_meta(content, "description")
-        tag = scrape_meta(content, "post-tag") or "essay"
-
-        slug = html_file.stem
-        relative_url = f"essays/{html_file.name}"
-        link = f"{SITE_URL}/{relative_url}"
-
-        # Date priority: post-date meta > date_index > file mtime
-        post_date_meta = scrape_meta(content, "post-date")
-        if post_date_meta:
-            date_str = post_date_meta
-        elif slug in date_index:
-            date_str = date_index[slug]
-        else:
-            mtime = os.path.getmtime(html_file)
-            date_str = datetime.fromtimestamp(mtime, tz=timezone.utc).strftime("%Y.%m.%d")
-
-        dt = parse_date(date_str)
-        posts.append({
-            "title": title,
-            "description": description,
-            "link": link,
-            "tag": tag,
-            "date": dt,
-            "slug": slug,
-        })
-
-    posts.sort(key=lambda p: p["date"], reverse=True)
-    return posts
-
-
-def build_feed(posts: list[dict]) -> str:
-    now = rfc822(datetime.now(tz=timezone.utc))
-    last_build = rfc822(posts[0]["date"]) if posts else now
-
-    items = []
-    for p in posts:
-        items.append(f"""    <item>
-      <title>{html_mod.escape(p['title'])}</title>
-      <link>{p['link']}</link>
-      <guid isPermaLink="true">{p['link']}</guid>
-      <description>{html_mod.escape(p['description'])}</description>
-      <category>{html_mod.escape(p['tag'])}</category>
-      <pubDate>{rfc822(p['date'])}</pubDate>
-    </item>""")
-
-    items_xml = "\n".join(items)
-    return f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>{html_mod.escape(FEED_TITLE)}</title>
-    <link>{SITE_URL}</link>
-    <description>{html_mod.escape(FEED_DESCRIPTION)}</description>
-    <language>en-us</language>
-    <lastBuildDate>{last_build}</lastBuildDate>
-    <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
-    <managingEditor>{AUTHOR_EMAIL} ({AUTHOR_NAME})</managingEditor>
-    <webMaster>{AUTHOR_EMAIL} ({AUTHOR_NAME})</webMaster>
-{items_xml}
-  </channel>
-</rss>
-"""
+def build_item(date, path, title):
+    page = (BASE / path).read_text(encoding="utf-8")
+    link = f"{SITE_URL}/{path}"
+    parser = EssayBody(link)
+    parser.feed(page)
+    content = parser.result().replace("]]>", "]]]]><![CDATA[>")
+    if not content:
+        raise SystemExit(f"{path}: no essay text found")
+    # Midday, so the date reads the same in American and European time zones
+    when = datetime.strptime(date, "%Y.%m.%d").replace(hour=12, tzinfo=timezone.utc)
+    return when, f"""    <item>
+      <title>{html.escape(plain(title), quote=False)}</title>
+      <link>{link}</link>
+      <guid isPermaLink="true">{link}</guid>
+      <description>{html.escape(meta_description(page), quote=False)}</description>
+      <content:encoded><![CDATA[{content}]]></content:encoded>
+      <pubDate>{rfc822(when)}</pubDate>
+    </item>"""
 
 
 def main():
-    date_index = build_date_index()
-    posts = collect_posts(date_index)
-    if not posts:
-        print("No posts found — feed not written.")
-        return
-    feed = build_feed(posts)
-    FEED_PATH.write_text(feed, encoding="utf-8")
-    print(f"feed.xml updated — {len(posts)} post(s)")
-    for p in posts:
-        print(f"  {p['date'].strftime('%Y.%m.%d')}  [{p['tag']}]  {p['title']}")
+    entries = ENTRY.findall((BASE / "essays.html").read_text(encoding="utf-8"))
+    if not entries:
+        raise SystemExit("No essays found in essays.html; feed.xml not changed")
+    items = sorted((build_item(*e) for e in entries), key=lambda i: i[0], reverse=True)
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{FEED_TITLE}</title>
+    <link>{SITE_URL}</link>
+    <description>{FEED_DESCRIPTION}</description>
+    <language>en-us</language>
+    <lastBuildDate>{rfc822(items[0][0])}</lastBuildDate>
+    <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+    <managingEditor>{AUTHOR}</managingEditor>
+    <webMaster>{AUTHOR}</webMaster>
+""" + "\n".join(xml for _, xml in items) + "\n  </channel>\n</rss>\n"
+    (BASE / "feed.xml").write_text(feed, encoding="utf-8")
+    print(f"feed.xml updated: {len(items)} essays, newest {items[0][0]:%Y-%m-%d}")
 
 
 if __name__ == "__main__":

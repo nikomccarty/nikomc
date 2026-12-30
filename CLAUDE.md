@@ -2,33 +2,34 @@
 
 ## About this project
 
-Static HTML/CSS/JS personal site for Niko McCarty — writer on biology. No build system, no framework, no package manager. All pages are hand-edited HTML. Hosted on GitHub Pages via `https://github.com/nikomccarty/nikomc.git` (HTTPS remote; Claude cannot push without user credentials).
+Static HTML/CSS/JS personal site for Niko McCarty — writer on biology. No build system, no framework, no package manager. All pages are hand-edited HTML. Source: `https://github.com/nikomccarty/nikomc.git`. Netlify publishes every push to `main` (settings in `netlify.toml`).
 
 ## Stack — always use these, never suggest alternatives
 
 - **Language:** Vanilla HTML, CSS, JavaScript (no TypeScript, no bundler)
 - **Styling:** Single stylesheet at `css/style.css`
 - **JS:** Single script at `js/main.js`
-- **Hosting:** GitHub Pages (static only — no server-side logic)
+- **Hosting:** Netlify. Static files, plus one edge function for the RSS feed
 - **Git remote:** HTTPS — user must run `git push` themselves unless credentials are available in the session
 
 ## Site structure
 
-- `essays/` — long-form essays and shortform posts (same folder, different `post-tag` meta)
+- `essays/` — all essays, long and short; `essays.html` is the single archive
 - `manifesto/` — "Big Ideas" individual pages
 - `drafts/` — hidden work-in-progress files (not linked from any listing)
 - `images/essays/` — essay images, organized by slug subfolder
 - `css/style.css` — all styles; sidenote, link-card, and responsive rules are here
-- `js/main.js` — theme toggle, mobile sidenotes, homepage post aggregation, search
+- `js/main.js` — theme toggle, mobile sidenotes, homepage recent posts, search
+- `generate-feed.py` — builds `feed.xml` from `essays.html`; Netlify runs it on every push
+- `netlify/edge-functions/feed.js` — adds Buttondown-only emails to `/feed.xml` when it is requested
+- `_redirects` — old addresses (`/shortform` goes to `/essays`)
 
 ## Key conventions
 
 **Publishing an essay:**
-1. Set `<meta name="post-tag" content="essay|shortform">` in the file
-2. Set the matching `class="active"` nav link (`essays.html` or `shortform.html`)
-3. Add `<a href="../essays.html" class="back-link">` (or shortform)
-4. Add a `<li>` entry to the appropriate listing page (`essays.html` or `shortform.html`)
-5. Homepage (`index.html`) auto-populates via `main.js` fetching both listing pages
+1. Copy `essays/_template.html`, which has the Asimov Press banner, header, byline and signup form
+2. Add a `<li>` entry at the top of the list in `essays.html` (keep it newest first)
+3. The homepage and the RSS feed both read `essays.html`, so nothing else needs updating
 
 **Hiding an essay:** Remove the listing entry and the back-link. File remains accessible by direct URL.
 

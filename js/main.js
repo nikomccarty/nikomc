@@ -61,35 +61,20 @@
   }
 
   /* --------------------------------------------------------
-     Post list filtering by tag + text search.
-
-     On listing pages, <ul id="post-list"> carries a
-     data-filter attribute ("essay" or "shortform") that
-     hides items whose data-tag doesn't match.
-     Search then narrows within the visible set.
+     Text search on the archive page (essays.html).
   -------------------------------------------------------- */
   var searchInput = document.getElementById('search-input');
   var postList    = document.getElementById('post-list');
   var noResults   = document.getElementById('no-results');
 
   if (postList) {
-    var requiredTag = postList.getAttribute('data-filter') || null;
     var items = Array.prototype.slice.call(postList.querySelectorAll('li[data-tag]'));
-
-    items.forEach(function (li) {
-      if (requiredTag && li.getAttribute('data-tag') !== requiredTag) {
-        li.style.display = 'none';
-        li.setAttribute('data-tag-hidden', 'true');
-      }
-    });
 
     function applySearch() {
       var query   = searchInput ? searchInput.value.toLowerCase().trim() : '';
       var visible = 0;
 
       items.forEach(function (li) {
-        if (li.getAttribute('data-tag-hidden') === 'true') return;
-
         var title = (li.getAttribute('data-title') || '').toLowerCase();
         var text  = li.textContent.toLowerCase();
         var match = !query || title.indexOf(query) !== -1 || text.indexOf(query) !== -1;
@@ -162,52 +147,18 @@
   });
 
   /* --------------------------------------------------------
-     Homepage recent posts — fetch essays + shortform indexes,
-     merge all <li> items sorted by date, render top 5.
+     Homepage recent posts — show the first 5 items of the
+     archive in essays.html, which is kept newest first.
      Runs only when #post-list-home exists.
   -------------------------------------------------------- */
   var homeList = document.getElementById('post-list-home');
 
   if (homeList) {
-    function fetchListItems(url) {
-      return fetch(url)
-        .then(function (r) { return r.text(); })
-        .then(function (html) {
-          var parser = new DOMParser();
-          var doc = parser.parseFromString(html, 'text/html');
-          return Array.prototype.slice.call(
-            doc.querySelectorAll('#post-list li[data-tag]')
-          );
-        });
-    }
-
-    Promise.all([
-      fetchListItems('essays.html'),
-      fetchListItems('shortform.html')
-    ]).then(function (results) {
-      var all = results[0].concat(results[1]);
-
-      /* Sort by date descending (data-title not used; read post-date text) */
-      all.sort(function (a, b) {
-        var da = (a.querySelector('.post-date') || {}).textContent || '';
-        var db = (b.querySelector('.post-date') || {}).textContent || '';
-        return db.localeCompare(da);
-      });
-
-      /* Render top 5, adding a tag badge */
-      all.slice(0, 5).forEach(function (li) {
-        var clone = li.cloneNode(true);
-        /* remove any existing tag badge to avoid duplicates */
-        var existing = clone.querySelector('.post-tag');
-        if (existing) existing.parentNode.removeChild(existing);
-
-        var tag = li.getAttribute('data-tag') || '';
-        var badge = document.createElement('span');
-        badge.className = 'post-tag';
-        badge.textContent = tag;
-        clone.appendChild(badge);
-
-        homeList.appendChild(clone);
+    fetch('essays.html').then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var items = Array.prototype.slice.call(doc.querySelectorAll('#post-list li[data-tag]'), 0, 5);
+      items.forEach(function (li) {
+        homeList.appendChild(document.importNode(li, true));
       });
     }).catch(function () {
       /* silently fail — list stays empty */
@@ -215,24 +166,13 @@
   }
 
   /* --------------------------------------------------------
-     Active nav link — essay / shortform sub-pages.
+     Active nav link — posts in /essays/ highlight "Essays".
      Top-level pages set class="active" in markup.
-     For posts in /essays/, derive from post-tag meta.
   -------------------------------------------------------- */
-  if (nav) {
-    var path    = window.location.pathname;
-    var tagMeta = document.querySelector('meta[name="post-tag"]');
-    var tag     = tagMeta ? tagMeta.getAttribute('content') : null;
-
-    if (path.includes('/essays/')) {
-      var targetHref = tag === 'shortform' ? 'shortform.html' : 'essays.html';
-      nav.querySelectorAll('a').forEach(function (a) {
-        var href = a.getAttribute('href') || '';
-        if (href.endsWith(targetHref)) {
-          a.classList.add('active');
-        }
-      });
-    }
+  if (nav && window.location.pathname.indexOf('/essays/') !== -1) {
+    nav.querySelectorAll('a[href$="essays.html"]').forEach(function (a) {
+      a.classList.add('active');
+    });
   }
 
 }());

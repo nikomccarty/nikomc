@@ -1,5 +1,5 @@
-Run the RSS feed generator to rebuild feed.xml from all essays in the essays/ directory.
+Rebuild feed.xml from the archive list in essays.html. Netlify also does this on every push.
 
 ```bash
-cd /Users/nikomccarty/Documents/nikomc && python3 generate-feed.py
+python3 generate-feed.py
 ```

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Essays by Niko McCarty — long-form writing on biology.">
+  <meta name="description" content="Essays by Niko McCarty — writing on biology.">
   <title>Essays — Niko McCarty</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
@@ -30,7 +30,7 @@
           <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
             <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
             <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
-            <span>Toggle Light</span>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
           </button>
           <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
             <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
@@ -40,13 +40,12 @@
         <nav id="main-nav" aria-label="Site navigation">
           <a href="about.html">About</a>
           <a href="essays.html" class="active">Essays</a>
-          <a href="shortform.html">Shortform</a>
           <a href="writing.html">Published Writing</a>
           <a href="microgrants.html">Microgrants</a>
           <a href="research.html">Research</a>
           <a href="bookshelf.html">Bookshelf</a>
           <a href="reading-guides.html">Reading Guides</a>
-          <a href="https://burrito.bio" target="_blank" rel="noopener">Book ↗</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
           <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
         </nav>
         <div class="nav-social">
@@ -63,7 +62,7 @@
           <input type="text" id="search-input" placeholder="Search essays&hellip;" aria-label="Search essays">
         </div>
 
-        <ul class="post-list" id="post-list" data-filter="essay">
+        <ul class="post-list" id="post-list">
           <li data-tag="essay" data-title="synthetic cell eats, grows, divides">
             <span class="post-date">2026.06.30</span>
             <span class="post-title"><a href="essays/spudcell.html">Synthetic Cell Eats, Grows, Divides</a></span>
@@ -72,11 +71,19 @@
             <span class="post-date">2026.06.16</span>
             <span class="post-title"><a href="essays/hyperspectral.html">Hyperspectral Biology Fund</a></span>
           </li>
+          <li data-tag="essay" data-title="how to control proteins with magnets">
+            <span class="post-date">2026.05.29</span>
+            <span class="post-title"><a href="essays/protein-magnets.html">How to Control Proteins with Magnets &mdash; Reading Notes</a></span>
+          </li>
           <li data-tag="essay" data-title="what's the point of theory in biology?">
             <span class="post-date">2026.05.21</span>
             <span class="post-title"><a href="essays/theory.html">What&#8217;s the Point of Theory in Biology?</a></span>
           </li>
-<li data-tag="essay" data-title="visuals that work">
+          <li data-tag="essay" data-title="even boring ideas are surprisingly deep">
+            <span class="post-date">2026.05.17</span>
+            <span class="post-title"><a href="essays/boring-ideas-surprisingly-deep.html">Even &#8220;Boring&#8221; Ideas are Surprisingly Deep</a></span>
+          </li>
+          <li data-tag="essay" data-title="visuals that work">
             <span class="post-date">2026.05.16</span>
             <span class="post-title"><a href="essays/visuals-that-work.html">Visuals That Work</a></span>
           </li>
@@ -87,6 +94,18 @@
           <li data-tag="essay" data-title="pcr is a surprisingly near-optimal technology">
             <span class="post-date">2026.04.22</span>
             <span class="post-title"><a href="essays/pcr-near-optimal.html">PCR is a (Surprisingly) Near-Optimal Technology</a></span>
+          </li>
+          <li data-tag="essay" data-title="we need better cloning design tools">
+            <span class="post-date">2026.04.15</span>
+            <span class="post-title"><a href="essays/cloning-design.html">We Need Better &#8220;Cloning Design&#8221; Tools</a></span>
+          </li>
+          <li data-tag="essay" data-title="a 1000 microgrant for bubble algae">
+            <span class="post-date">2026.04.13</span>
+            <span class="post-title"><a href="essays/sea-grapes.html">A $1,000 Microgrant for &#8220;Bubble Algae&#8221;</a></span>
+          </li>
+          <li data-tag="essay" data-title="failed attempts to make v. natriegens grow faster">
+            <span class="post-date">2026.04.02</span>
+            <span class="post-title"><a href="essays/failed-fast.html">Failed Attempts to Make <em>V. Natriegens</em> Grow Faster</a></span>
           </li>
           <li data-tag="essay" data-title="many great inventions weren't made by serendipity">
             <span class="post-date">2026.04.01</span>
@@ -171,6 +190,54 @@
           <li data-tag="essay" data-title="how to calculate bionumbers">
             <span class="post-date">2026.02.23</span>
             <span class="post-title"><a href="essays/bionumbers.html">How to Calculate BioNumbers</a></span>
+          </li>
+          <li data-tag="essay" data-title="brick technology addictions">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/brick-technology.html">Brick Technology Addictions</a></span>
+          </li>
+          <li data-tag="essay" data-title="moving to the bay">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/moving-to-the-bay.html">Moving to the Bay</a></span>
+          </li>
+          <li data-tag="essay" data-title="tardigrades can live for 30 years">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/tardigrades.html">Tardigrades Can Live for 30 Years</a></span>
+          </li>
+          <li data-tag="essay" data-title="how to find writing ideas">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/how-to-find-writing-ideas.html">How to Find Writing Ideas</a></span>
+          </li>
+          <li data-tag="essay" data-title="the art of emails">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/art-of-emails.html">The Art of Emails</a></span>
+          </li>
+          <li data-tag="essay" data-title="the most abundant protein">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/most-abundant-protein.html">The Most Abundant Protein</a></span>
+          </li>
+          <li data-tag="essay" data-title="writing moats">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/writing-moats.html">Writing Moats</a></span>
+          </li>
+          <li data-tag="essay" data-title="microbial lenses">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/microbial-lenses.html">Microbial Lenses</a></span>
+          </li>
+          <li data-tag="essay" data-title="estimating the size of a single molecule">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/single-molecule.html">Estimating the Size of a Single Molecule</a></span>
+          </li>
+          <li data-tag="essay" data-title="think of the eggs">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/think-of-the-eggs.html">Think of the Eggs</a></span>
+          </li>
+          <li data-tag="essay" data-title="a christmas story">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/a-christmas-story.html">A Christmas Story</a></span>
+          </li>
+          <li data-tag="essay" data-title="30 great essays about biology">
+            <span class="post-date">2026.02.23</span>
+            <span class="post-title"><a href="essays/30-great-essays.html">30 Great Essays About Biology</a></span>
           </li>
         </ul>
 

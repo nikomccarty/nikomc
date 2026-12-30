@@ -1,0 +1,5 @@
+# Every push to main rebuilds feed.xml from essays.html, then publishes the site.
+# If the feed script fails, the site still publishes with the last committed feed.
+[build]
+  command = "python3 generate-feed.py || echo 'feed.xml was not rebuilt'"
+  publish = "."

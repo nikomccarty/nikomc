@@ -8,32 +8,30 @@
 }
 
 /* ============================================================
-   Design tokens
+   Design tokens (paper, ink and red match Buttondown)
    ============================================================ */
 :root {
-  --bg:            #ffffff;
-  --text:          #1a1a1a;
-  --muted:         #666666;
-  --link:          #1a1a1a;
+  --bg:            #fbf9f4;
+  --text:          #141414;
+  --muted:         #5c5a55;
+  --link:          #141414;
   --link-hover:    #000000;
-  --border:        #e8e8e8;
-  --accent:        #4a90a4;
+  --border:        #dad5c8;
+  --panel:         #f3efe5;
+  --accent:        #e3120b;
 
-  /* PG-style prose typography */
-  --font-prose:    Verdana, Geneva, Tahoma, sans-serif;
+  /* Same type as the Buttondown emails: Georgia for reading, Helvetica for labels */
   --font-serif:    Georgia, 'Times New Roman', Times, serif;
+  --font-prose:    var(--font-serif);
+  --font-sans:     'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono:     'Courier New', Courier, monospace;
-
-  /* PG-style link colours inside prose */
-  --link-prose:         #0000ee;
-  --link-prose-visited: #551a8b;
 
   /* Sidebar width + gap */
   --sidebar-w:     160px;
   --sidebar-gap:   3rem;
 
-  /* Main prose column — PG uses ~520px readable width */
-  --prose-w:       560px;
+  /* Main prose column */
+  --prose-w:       620px;
 
   /* Sidenote column hanging off the right of prose */
   --sidenote-w:    200px;
@@ -47,15 +45,14 @@
    Dark mode tokens
    ============================================================ */
 [data-theme="dark"] {
-  --bg:            #141414;
-  --text:          #e8e8e8;
-  --muted:         #888888;
-  --link:          #e8e8e8;
+  --bg:            #191816;
+  --text:          #ece8df;
+  --muted:         #b3aea3;
+  --link:          #ece8df;
   --link-hover:    #ffffff;
-  --border:        #2e2e2e;
-  --accent:        #5ba3b8;
-  --link-prose:         #7ab3f5;
-  --link-prose-visited: #b08fe0;
+  --border:        #3d3a35;
+  --panel:         #23211e;
+  --accent:        #ff6a5e;
 }
 
 /* ============================================================
@@ -71,6 +68,49 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: var(--line-height);
+}
+
+/* ============================================================
+   Asimov Press banner: one thin line above every essay
+   ============================================================ */
+.ap-banner {
+  background: var(--panel);
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+}
+
+.ap-banner p {
+  padding: 6px 16px 7px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ap-banner .ap-short { display: none; }
+
+.ap-banner a,
+.ap-banner a:visited {
+  color: var(--accent);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.ap-banner a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Asimov Press mark, drawn in the link colour */
+.ap-banner a::before {
+  --ap-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22.5 33.12'%3E%3Cpath d='M22.4922 11.2518C22.4892 8.37895 21.3888 5.61569 19.4159 3.52733C17.4431 1.43898 14.7468 0.183268 11.8788 0.0170703V0H10.6134V0.0170703C7.74531 0.183268 5.04911 1.43898 3.07625 3.52733C1.10338 5.61569 0.00294138 8.37895 0 11.2518V33.1189H0.632691C2.96479 33.1153 5.2383 32.388 7.13939 31.0372C9.04048 29.6864 10.4754 27.7789 11.2461 25.5778C12.018 27.7776 13.4533 29.6838 15.3543 31.0335C17.2553 32.3832 19.5281 33.1097 21.8595 33.1131H22.4922V11.2518ZM21.2268 11.2518C21.2224 13.7878 20.2544 16.2273 18.5187 18.0762C16.783 19.9252 14.4094 21.0453 11.8788 21.2096V1.27869C14.4122 1.44322 16.7882 2.56537 18.5246 4.41749C20.261 6.26962 21.2277 8.71304 21.2287 11.2518H21.2268ZM1.26731 31.8287V11.2518C1.26878 8.71426 2.23567 6.27223 3.97174 4.42148C5.70781 2.57073 8.083 1.44987 10.6153 1.2863V21.8746C10.6096 24.4098 9.64093 26.8482 7.90542 28.6963C6.16991 30.5443 3.79715 31.664 1.26731 31.8287ZM21.2287 31.8287C18.8025 31.6704 16.5171 30.6333 14.8004 28.9116C13.0836 27.1899 12.0531 24.9017 11.9016 22.4751C13.8477 22.3595 15.7303 21.7405 17.3653 20.6787C19.0003 19.6169 20.3315 18.1487 21.2287 16.4179V31.8287Z'/%3E%3C/svg%3E");
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 1.1em;
+  margin: 0 0.32em 0 0.1em;
+  vertical-align: -0.19em;
+  background: currentColor;
+  -webkit-mask: var(--ap-mark) center / contain no-repeat;
+  mask: var(--ap-mark) center / contain no-repeat;
 }
 
 /* ============================================================
@@ -196,29 +236,46 @@ nav a.active {
   height: 22px;
 }
 
-/* Dark/light mode toggle button */
+/* Dark/light mode toggle: a solid button in both themes */
 .theme-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  color: var(--muted);
-  font-family: var(--font-serif);
-  font-size: 0.78rem;
-  margin-top: 1.6rem;
-  text-align: left;
+  align-self: flex-start;
+  gap: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--text);
+  border-radius: 3px;
+  background: #ebe5d6;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
 }
 
-.theme-toggle:hover { color: var(--text); }
+.theme-toggle:hover { background: var(--text); color: var(--bg); }
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Dark mode: a light button on the dark page */
+[data-theme="dark"] .theme-toggle { background: #ece8df; border-color: #ece8df; color: #191816; }
+[data-theme="dark"] .theme-toggle:hover { background: #ffffff; border-color: #ffffff; }
+
+/* The label names the mode you switch to */
+.theme-toggle .to-light { display: none; }
+[data-theme="dark"] .theme-toggle .to-light { display: inline; }
+[data-theme="dark"] .theme-toggle .to-dark  { display: none; }
 
 .theme-toggle svg {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
 }
 
@@ -452,24 +509,30 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
    Essay / post page header
    ============================================================ */
 .post-header {
-  margin-bottom: 2rem;
+  max-width: var(--prose-w);
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .post-header h1 {
-  /* PG uses plain sans-serif for essay titles too */
-  font-family: var(--font-prose);
-  font-size: 1.3rem;
+  font-size: clamp(1.9rem, 4.6vw, 2.55rem);
   font-weight: bold;
-  line-height: 1.3;
-  margin-bottom: 0.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.9rem;
   color: var(--text);
+  text-wrap: balance;
 }
 
 .post-meta {
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.4;
   color: var(--muted);
-  font-family: var(--font-mono);
 }
+
+.post-meta strong { font-weight: 600; color: var(--text); }
 
 .post-meta .post-meta-tag {
   font-family: var(--font-mono);
@@ -483,53 +546,72 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 }
 
 /* ============================================================
-   Post body — Paul Graham prose style
+   Post body — matches the Buttondown emails
    ============================================================ */
 .post-body {
-  /* PG aesthetic: Verdana, ~15px, tight line-height, narrow column */
-  font-family: var(--font-prose);
-  font-size: 0.88rem;       /* ~15.8px at 18px base */
-  line-height: 1.6;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;       /* ~19px at 18px base */
+  line-height: 1.62;
   color: var(--text);
+  overflow-wrap: break-word;   /* long web addresses wrap on phones */
   max-width: var(--prose-w);
   position: relative;
   counter-reset: sidenote-counter;
 }
 
-/* PG-style link colours inside prose */
-.post-body a          { color: var(--link-prose); }
-.post-body a:visited  { color: var(--link-prose-visited); }
-.post-body a:hover    { text-decoration: underline; }
+/* Ink-coloured links with a red underline */
+.post-body a,
+.post-body a:visited {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.post-body a:hover { color: var(--accent); }
 
 .post-body p {
-  margin-bottom: 0.9rem;
+  margin-bottom: 1.15em;
+  text-wrap: pretty;
 }
 
-/* PG doesn't use bold headings in the old style — keep them restrained */
+.post-body h1,
 .post-body h2 {
-  font-family: var(--font-prose);
-  font-size: 1rem;
+  font-size: 1.45rem;
   font-weight: bold;
-  margin-top: 2.2rem;
-  margin-bottom: 0.6rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-top: 1.7em;
+  margin-bottom: 0.5em;
   color: var(--text);
 }
 
-.post-body h3 {
-  font-family: var(--font-prose);
-  font-size: 0.93rem;
+.post-body h3,
+.post-body h4 {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
   font-weight: bold;
-  margin-top: 1.6rem;
-  margin-bottom: 0.4rem;
+  margin-top: 1.7em;
+  margin-bottom: 0.4em;
   color: var(--text);
 }
+
+.post-body h4 { font-size: 0.92rem; }
 
 .post-body blockquote {
-  border-left: 2px solid var(--border);
-  padding-left: 1rem;
-  color: var(--muted);
-  margin: 1.5rem 0;
-  font-style: italic;
+  border-left: 3px solid var(--accent);
+  padding: 2px 0 2px 1.2rem;
+  margin: 1.7em 0;
+}
+
+.post-body blockquote > :last-child { margin-bottom: 0; }
+
+.post-body hr {
+  width: 72px;
+  margin: 2.4rem 0;
+  border: 0;
+  border-top: 3px solid var(--accent);
 }
 
 .post-body ul, .post-body ol {
@@ -549,8 +631,9 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 .post-body figure { margin: 2rem 0; }
 
 .post-body figcaption {
-  text-align: center;
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.45;
   color: var(--muted);
   margin-top: 0.5rem;
 }
@@ -558,13 +641,13 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 .post-body code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  background: var(--interactive-bg, #f5f5f5);
+  background: var(--interactive-bg, #f3efe5);
   padding: 0.1em 0.3em;
   border-radius: 2px;
 }
 
 .post-body pre {
-  background: var(--interactive-bg, #f5f5f5);
+  background: var(--interactive-bg, #f3efe5);
   padding: 1rem;
   overflow-x: auto;
   margin-bottom: 1.2rem;
@@ -596,8 +679,8 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
   font-size: 0.78rem;
   color: var(--muted);
   text-decoration: none;
-  margin-bottom: 2rem;
-  font-family: var(--font-mono);
+  margin-bottom: 1.6rem;
+  font-family: var(--font-sans);
 }
 
 .back-link:hover {
@@ -609,12 +692,11 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
    Translate widget (Google Translate, in-page)
    ============================================================ */
 .translate-widget {
-  margin-top: 0.6rem;
-  margin-bottom: 1.5rem;
+  margin-top: 0.5rem;
 }
 
 .translate-toggle {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   color: var(--muted);
   background: none;
@@ -688,7 +770,7 @@ iframe.goog-te-banner-frame,
   font-size: 0.7rem;
   vertical-align: super;
   line-height: 0;
-  color: var(--muted);
+  color: var(--accent);
   margin-left: 0.1em;
   font-style: normal;
   user-select: none;
@@ -702,11 +784,11 @@ iframe.goog-te-banner-frame,
   clear: right;
   margin-right: calc(-1 * (var(--sidenote-w) + var(--sidenote-gap)));
   width: var(--sidenote-w);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   line-height: 1.5;
   color: var(--muted);
   font-family: var(--font-serif);
-  margin-top: 0.2rem;
+  margin-top: 0.3rem;
   padding-left: 0.9rem;
   border-left: 1px solid var(--border);
 }
@@ -720,7 +802,7 @@ iframe.goog-te-banner-frame,
   content: counter(sidenote-counter) " ";
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 /* Mobile-only sidenote footer — hidden on desktop, shown in media query */
@@ -734,12 +816,12 @@ iframe.goog-te-banner-frame,
   border-radius: 3px;
   padding: 1.5rem;
   margin: 2rem 0;
-  background: var(--interactive-bg, #fafafa);
+  background: var(--interactive-bg, #f3efe5);
   /* inherit prose font so labels read consistently */
   font-family: var(--font-prose);
 }
 
-[data-theme="dark"] { --interactive-bg: #1e1e1e; }
+[data-theme="dark"] { --interactive-bg: #23211e; }
 
 .interactive label {
   font-size: 0.78rem;
@@ -785,7 +867,7 @@ iframe.goog-te-banner-frame,
    ============================================================ */
 :root {
   --bd-red:    #e3120b;
-  --bd-panel:  #f7f4ec;
+  --bd-panel:  #f3efe5;
   --bd-rule:   #dad5c8;
   --bd-field:  #ffffff;
 }
@@ -1094,68 +1176,16 @@ footer a:hover { text-decoration: underline; }
 }
 
 /* ============================================================
-   Responsive — collapse sidebar at ≤ 780px
+   Responsive — sidenotes
+   Below 1130px the text narrows to leave room for margin notes.
+   Below 960px the notes move under the essay.
    ============================================================ */
-@media (max-width: 780px) {
-  :root { --font-size: 17px; }
+@media (min-width: 961px) and (max-width: 1130px) {
+  .content:has(.sidenote) { --prose-w: calc(100vw - 520px); }
+}
 
-  .page {
-    display: block;
-    padding: 0 1.2rem;
-  }
-
-  .sidebar {
-    padding-top: 1.2rem;
-    padding-bottom: 0;
-    position: relative;
-  }
-
-  .sidebar-inner { position: static; }
-
-  /* Undo display:contents so .sidebar-top is a real flex row */
-  .sidebar-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  /* Reset order/margin overrides set for desktop */
-  .site-name    { order: 0; margin-bottom: 0; }
-  nav           { order: 0; }
-  .nav-social   { order: 0; }
-  .theme-toggle { order: 0; margin-top: 0; flex: 1; justify-content: center; font-size: 0.72rem; }
-  .hamburger    { order: 0; display: block; }
-
-  nav {
-    display: none;
-    flex-direction: column;
-    gap: 0.8rem;
-    margin-top: 1.2rem;
-    padding-bottom: 0.8rem;
-  }
-
-  nav.is-open { display: flex; }
-
-  nav a { font-size: 0.92rem; }
-
-  .nav-social {
-    /* Show inline after nav links when open, hidden otherwise */
-    display: none;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-  }
-
-  nav.is-open + .nav-social { display: flex; }
-
-  .content {
-    padding-top: 2rem;
-    padding-bottom: 4rem;
-    overflow: hidden;
-  }
-
-  /* Sidenotes: hidden inline on mobile — JS moves them to .sn-footer-list */
+@media (max-width: 960px) {
+  /* Sidenotes: no room in the margin, so main.js lists them under the essay */
   .sidenote {
     float: none;
     display: none;
@@ -1203,6 +1233,69 @@ footer a:hover { text-decoration: underline; }
     flex-shrink: 0;
     padding-top: 0.1em;
   }
+}
+
+/* ============================================================
+   Responsive — collapse sidebar at ≤ 780px
+   ============================================================ */
+@media (max-width: 780px) {
+  :root { --font-size: 17px; }
+
+  .page {
+    display: block;
+    padding: 0 1.2rem;
+  }
+
+  .sidebar {
+    padding-top: 1.2rem;
+    padding-bottom: 0;
+    position: relative;
+  }
+
+  .sidebar-inner { position: static; }
+
+  /* Undo display:contents so .sidebar-top is a real flex row */
+  .sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  /* Reset order/margin overrides set for desktop */
+  .site-name    { order: 0; margin-bottom: 0; }
+  nav           { order: 0; }
+  .nav-social   { order: 0; }
+  .theme-toggle { order: 0; margin: 0 0 0 auto; align-self: center; }
+  .hamburger    { order: 0; display: block; }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+    padding-bottom: 0.8rem;
+  }
+
+  nav.is-open { display: flex; }
+
+  nav a { font-size: 0.92rem; }
+
+  .nav-social {
+    /* Show inline after nav links when open, hidden otherwise */
+    display: none;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  nav.is-open + .nav-social { display: flex; }
+
+  .content {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+    overflow: hidden;
+  }
 
   /* Buttondown form: 1rem (17px) text stops iPhones zooming in on tap */
   .bd-form { padding: 1.2rem 1.1rem 1.3rem; }
@@ -1217,7 +1310,13 @@ footer a:hover { text-decoration: underline; }
   .link-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+@media (max-width: 600px) {
+  .ap-banner .ap-long  { display: none; }
+  .ap-banner .ap-short { display: inline; }
+}
+
 @media (max-width: 480px) {
+  .post-body table { font-size: 0.8em; }
   .bd-form .bd-row { flex-direction: column; }
   .bd-form input[type="email"], .bd-form button { flex: none; width: 100%; }
   .link-grid { grid-template-columns: 1fr; }
@@ -1260,7 +1359,3 @@ footer a:hover { text-decoration: underline; }
   font-family: var(--font-mono);
   flex-shrink: 0;
 }
-
-.guide-soon { opacity: 0.55; }
-.guide-soon:hover { border-bottom-color: transparent; }
-.guide-soon .guide-title { font-size: 0.92rem; }
