@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="This is a fun paper about crowdsourcing biosensor designs. TL;DR There is this &#8220;video game&#8221; called Eterna where players design RNA sequences at home, and&#8230;">
+  <meta name="post-tag" content="x">
+  <title>Crowdsourcing Biosensors With a Video Game — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>Crowdsourcing Biosensors With a Video Game</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; November 19, 2025 &middot; 2 min read &middot; <a href="https://x.com/NikoMcCarty/status/1991224223294189953" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>This is a fun paper about crowdsourcing biosensor designs.</p>
+
+          <p>TL;DR There is this &#8220;video game&#8221; called Eterna where players design RNA sequences at home, and then their designs are actually synthesized and tested in a laboratory.</p>
+
+          <figure>
+            <img src="../images/notes/crowdsourcing-biosensors-video-game/1.webp" alt="Image from the post &#8220;Crowdsourcing Biosensors With a Video Game&#8221;" loading="lazy" width="646" height="887">
+          </figure>
+
+          <p>Eterna is built on a program called NUPACK which estimates the free energies of various RNA structures. So players can design a sequence and simulate how it will fold, and then use these calculations to refine their designs.</p>
+
+          <p>These RNA sensors typically work via fluorescence. In other words, they contain a sequence or &#8220;string&#8221; of nucleotides that a fluorescent molecule can latch onto and then emit a signal.</p>
+
+          <p>So in the simplest possible case, like making a RNA sensor to detect a single input, you would design a RNA sequence that folds up, or sequesters, this binding site in its OFF state. When this RNA sensor comes into contact with another RNA molecule (the sequence to be detected), the sensor would then change shape and expose the binding site for the fluorescent output. This is the high-level view of a simple RNA sensor.</p>
+
+          <p>Now, for this particular paper, players were asked to design RNA sensors that could detect <em>THREE</em> RNA molecules associated with tuberculosis. The RNA sensor should only fluoresce if all three RNAs are present, corresponding to transcripts from genes associated with the disease called GBP5, DUSP3, and KLF2.</p>
+
+          <p>And amazingly, several players managed to do it using RNA sensors that were only 85 nucleotides in length. (Each design is tested using a modified Illumina sequencer, actually. A DNA sequence encoding each biosensor design is placed into each well of the sequencing chip, where a RNA polymerase enzyme transcribes it into RNA. The inputs and fluorescent molecules are then &#8220;flowed over&#8221; these well and the Illumina camera is used to capture the output signals. It&#8217;s really clever engineering.)</p>
+
+          <p>This paper is a nice demonstration not only of crowdsourced design, but also a compelling way to collect useful data that can then be used to train AI models. It would be great to see more scientific video games, perhaps for virtual cells or biomaterial design and so on.</p>
+
+          <figure>
+            <img src="../images/notes/crowdsourcing-biosensors-video-game/2.webp" alt="Image from the post &#8220;Crowdsourcing Biosensors With a Video Game&#8221;" loading="lazy" width="1004" height="896">
+          </figure>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Three new AI/data for biotech papers that I think are interesting: 1. MetaGraph is a huge search engine for biological sequences; DNA, RNA, and proteins.">
+  <meta name="post-tag" content="x">
+  <title>Three New AI Papers for Biotech (October 2025) — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>Three New AI Papers for Biotech (October 2025)</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; October 9, 2025 &middot; 2 min read &middot; <a href="https://x.com/NikoMcCarty/status/1976350726243876973" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>Three new AI/data for biotech papers that I think are interesting:</p>
+
+          <p>1. MetaGraph is a huge search engine for biological sequences; DNA, RNA, and proteins.</p>
+
+          <figure>
+            <img src="../images/notes/three-new-ai-papers-biotech-october/1.webp" alt="Image from the post &#8220;Three New AI Papers for Biotech (October 2025)&#8221;" loading="lazy" width="757" height="935">
+          </figure>
+
+          <p>The amount of DNA sequencing data was doubling every 7 months back in 2016. Nobody seems to have measured this growth rate since then (I can&#8217;t find any sources), but there are probably many exabytes of genomic sequences out there. It&#8217;s difficult to find these sequences, though, because they are scattered all over the place. There is no &#8220;Google for Biology.&#8221;</p>
+
+          <p>So this paper pulled sequence data from 7 big repositories to create &#8220;18.8&#8201;million unique DNA and RNA sequence sets and 210&#8201;billion amino-acid sequence sets across all clades of life &#8212; including viruses, bacteria, fungi, plants and animals, including humans,&#8221; according to reporting in Nature. &#8220;They also developed a search engine for these sequences, in which users use text prompts to search these integrated archives of raw data.&#8221;</p>
+
+          <p>From the paper: &#8220;We demonstrate the feasibility of a cost-effective full-text search in large sequence repositories (67&#8201;petabase pairs (Pbp) of raw sequence) at an on-demand cost of around US$100 for small queries up to 1 megabase pairs (Mbp) and down to US$0.74 per queried Mbp for large queries. We show that the highly compressed representation of all public biological sequences could fit on a few consumer hard drives (total cost of around US$2,500).&#8221;</p>
+
+          <p>Very important work.</p>
+
+          <p>2. MediaAssist is a database that helps scientists design cell culture medias. I think this is potentially useful because many cells can only grow in particular &#8220;broths&#8221; containing certain amino acids, vitamins, and so on. But if you wanted to culture a new type of cell, where do you even begin? There are so many dozens of parameters that you could potentially tune; it&#8217;s basically a combinatorial search problem.</p>
+
+          <p>So anyway, this new MediaAssist database collects information on things like:</p>
+
+          <ul>
+            <li>Solubilities and stabilities of various chemicals.</li>
+            <li>Nutrient uptake rates of various cells.</li>
+            <li>Co-dependencies between the components in a media, where the effect of one thing depends on the concentration of another.</li>
+          </ul>
+
+          <p>Seems useful.</p>
+
+          <p>3. There&#8217;s a new graph neural network model, called EZSpecificity, that predicts which substrates a given enzyme will act on. It was trained on a hand-curated database of enzyme-substrate pairs.</p>
+
+          <p>&#8220;EZSpecificity outperformed the existing machine learning models for enzyme substrate specificity prediction, as demonstrated by both an unknown substrate and enzyme database and seven proof-of-concept protein families,&#8221; the paper says.</p>
+
+          <p>&#8220;Experimental validation with eight halogenases and 78 substrates revealed that EZSpecificity achieved a 91.7% accuracy in identifying the single potential reactive substrate, significantly higher than that of the state-of-the-art model ESP (58.3%).&#8221;</p>
+
+          <p>Also a super useful advance.</p>
+
+          <figure>
+            <img src="../images/notes/three-new-ai-papers-biotech-october/2.webp" alt="Image from the post &#8220;Three New AI Papers for Biotech (October 2025)&#8221;" loading="lazy" width="643" height="768">
+          </figure>
+
+          <figure>
+            <img src="../images/notes/three-new-ai-papers-biotech-october/3.webp" alt="Image from the post &#8220;Three New AI Papers for Biotech (October 2025)&#8221;" loading="lazy" width="623" height="716">
+          </figure>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

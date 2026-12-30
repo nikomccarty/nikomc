@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="I finally read the Kosmos &#8220;AI Scientist&#8221; paper from FutureHouse. Here is a bit about what they did and what I think about it.">
+  <meta name="post-tag" content="x">
+  <title>Thoughts on the Kosmos &#8220;AI Scientist&#8221; — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>Thoughts on the Kosmos &#8220;AI Scientist&#8221;</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; November 6, 2025 &middot; 3 min read &middot; <a href="https://x.com/NikoMcCarty/status/1986501362730082464" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>I finally read the Kosmos &#8220;AI Scientist&#8221; paper from FutureHouse. Here is a bit about what they did and what I think about it.</p>
+
+          <p>&gt; The general idea behind this paper, and others like it, is that science follows a series of steps and that much of these steps can be automated. Those steps are:</p>
+
+          <figure>
+            <img src="../images/notes/thoughts-kosmos-ai-scientist/1.webp" alt="Image from the post &#8220;Thoughts on the Kosmos &#8220;AI Scientist&#8221;&#8221;" loading="lazy" width="552" height="708">
+          </figure>
+
+          <ul>
+            <li>Search the literature. Read stuff.</li>
+            <li>Use your reading to come up with new hypotheses. Try to draw connections between things.</li>
+            <li>Analyze data to draw conclusions. Write up your results.</li>
+            <li>Repeat.</li>
+          </ul>
+
+          <p>Kosmos uses two separate agents &#8212; one for data analysis and another for literature searches &#8212; to go out and do these tasks while sharing information with each other. The agents can see what the other agents have learned, in other words, which is super useful. They exist within a single &#8220;world model.&#8221; A single run of Kosmos can execute up to 42,000 lines of code across 166 different data analysis agents, and also read 1,500 scientific papers using 36 literature review agents. Each run takes up to 12 hours.</p>
+
+          <p>So that&#8217;s the gist. You spin this thing up, give it a huge prompt, and then let it cook. In this preprint, they report seven discoveries that they say were made by Kosmos; &#8220;three discoveries made by Kosmos reproduce findings from preprinted or unpublished manuscripts,&#8221; which are not in its training dataset, &#8220;while the remaining four make novel contributions to the scientific literature.&#8221;</p>
+
+          <p>FutureHouse handed Kosmos to researchers around the world, working in myriad fields (electronics, neurology, materials, etc.), and let them test it out. Here are some of the &#8220;discoveries&#8221; they reported:</p>
+
+          <ol>
+            <li>By feeding Kosmos some mouse brain metabolomics data, it suggested that cooling the brain&#8217;s temperature might activate nucleotide-salvage pathways, which basically preserves neurons during hypothermia. This had been shown in an unpublished paper and was later re-confirmed.</li>
+            <li>Using environmental sensor data from a recent arXiv paper, it identified a linear relationship between the solvent vapor on a solar cell and that cell&#8217;s current. In other words, humidity matters a lot? Not sure if this is surprising or not, as I have no background in this field. But again, it was a sort of &#8220;re-discovery&#8221; to see if Kosmos could find results that humans had already identified (but had not yet published.)</li>
+            <li>Higher levels of an enzyme, called superoxide dismutase 2, in the blood may reduce myocardial fibrosis. Published papers had previously identified a correlation between SOD2 and myocardial fibrosis, but Kosmos re-pointed at it and humans followed up to show it&#8217;s causal.</li>
+          </ol>
+
+          <p>Here are my quick thoughts:</p>
+
+          <ol>
+            <li>Many other AI scientists (both at nonprofits and for-profits, which have not yet been released) are trying to do the same thing. We clearly need better benchmarks to know what is real and what is fake. It seems like Kosmos is real, but how does this compare to Google etc?</li>
+            <li>I&#8217;m not wholly convinced that the idea of extremely long runs will be palatable to most biology researchers. My take is that researchers are looking for more of a real-time collaborator, where you&#8217;re constantly prompting and getting immediate feedback, rather than just delegating huge, open-ended tasks to agents. If a &#8220;general user&#8221; tests out Kosmos, pays the large price tag, and is disappointed by the results, will they keep using it? The wait time is a huge barrier, as is the price (even though academics get generous access.) Also difficult to prompt engineer?</li>
+            <li>This paper tries to quantify &#8220;the time it would take for a human scientist to complete the work that Kosmos performs in an individual run,&#8221; but I find it a bit hand-wavy. They say it takes a typical researcher 15 minutes to read a paper and 2 hours to write a Jupyter notebook for data analysis and, since Kosmos can read 1,500 papers per run, it offers a huge time savings.</li>
+          </ol>
+
+          <p>But human scientists don&#8217;t need to read hundreds of papers to make a discovery! The best scientists have an innate ability to &#8220;triangulate to innovation;&#8221; to find the right combo of papers and discussions that enable them to make conceptual advances. This seems difficult to replicate.</p>
+
+          <p>I&#8217;d like to have more discussions about AI Scientists, if any of you are interested.</p>
+
+          <figure>
+            <img src="../images/notes/thoughts-kosmos-ai-scientist/2.webp" alt="Image from the post &#8220;Thoughts on the Kosmos &#8220;AI Scientist&#8221;&#8221;" loading="lazy" width="552" height="737">
+          </figure>
+
+          <p>Also, I highly recommend following Andrew White&#8217;s blog at <a href="https://diffuse.one" target="_blank" rel="noopener">diffuse.one</a>. He&#8217;s really great at explaining things.</p>
+
+          <p>Link: <a href="https://arxiv.org/pdf/2511.02824" target="_blank" rel="noopener">arxiv.org</a></p>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

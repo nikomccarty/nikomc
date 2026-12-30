@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A non-hyped explainer of the &#8220;cell simulation&#8221; paper. The recent study about the &#8220;4D&#8221; simulation of a minimal cell has been getting a lot of attention on&#8230;">
+  <meta name="post-tag" content="x">
+  <title>A Non-Hyped Explainer of the Cell Simulation Paper — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>A Non-Hyped Explainer of the Cell Simulation Paper</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; March 11, 2026 &middot; 5 min read &middot; <a href="https://x.com/NikoMcCarty/status/2031733180261347714" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>The recent study about the &#8220;4D&#8221; simulation of a minimal cell has been getting a lot of attention on social media. Unfortunately, most posts about it have serious errors. I&#8217;ve seen people claim that the model simulates every chemical reaction in the cell, for example, which is not true.</p>
+
+          <figure>
+            <img src="../images/notes/non-hyped-explainer-cell-simulation-paper/1.webp" alt="Image from the post &#8220;A Non-Hyped Explainer of the Cell Simulation Paper&#8221;" loading="lazy" width="982" height="1200">
+          </figure>
+
+          <p>Some biomolecules and reactions <em>are</em> tracked individually in the simulation, including proteins and RNA (and ribosomes), and the chromosome. But the simulation does not track individual metabolites (like ATP or glucose), water, nucleotide precursors, lipds, and so on. These &#8220;other&#8221; molecules are represented, instead, as concentrations (using ordinary differential equations).</p>
+
+          <p>But anyway, here goes my quick explanation:</p>
+
+          <p>Researchers built a computational model that simulates roughly 100 minutes of biological time, or one cell division, for a single bacterial cell. Each simulation takes 4&#8211;6 days to run on two NVIDIA A100 GPUs, and the authors ran it 50 times in replicate. The cell simulation includes some elements of randomness, so each replication attempt leads to a slightly different outcome. When they plotted out these replicates and averaged results, they found that the model could predict a few things without being fitted to experimental data: The simulated cells &#8220;divided&#8221; every 105 minutes, on average, which matches experimental results; and the mRNA molecules had an average half-life of 3.63 minutes, which is roughly what we&#8217;d expect from experiments, too.</p>
+
+          <p>The cell they are modeling is called JCVI-syn3A, and it is not a naturally-occurring organism. It&#8217;s a bacterium that has been engineered, over many years, to have a small genome. It only has 493 genes (compared to 4,000+ for <em>E. coli</em>), all of which are housed on a single chromosome. The Syn3A cell was made by taking a natural organism, called Mycoplasma mycoides, and then slashing out non-essential genes. Its entire proteome, transcriptome, and metabolism have been studied in depth, which is why it&#8217;s being used to build these whole-cell simulations.</p>
+
+          <p>The actual <em>simulation</em>, though, is not a single thing! Instead, the authors wrote down all the &#8220;stuff&#8221; that happens inside a cell (transcription! translation! metabolism! lipid biosynthesis!) and decided which type of mathematical model would be best-suited to describe each thing. Some cell processes were modelled deterministically, others had &#8220;spatial&#8221; elements, and other parts were relatively random.</p>
+
+          <p>More specifically, they used four different types of models to build this simulation:</p>
+
+          <ol>
+            <li>A Reaction-Diffusion Master Equation, which was used to model the individual proteins, RNAs, and ribosomes.</li>
+            <li>A Chemical Master Equation, which was used to model things where spatial location doesn&#8217;t matter as much (it basically treats the whole cell as one mixed entity); including tRNA charging.</li>
+            <li>Ordinary Differential Equations, which you may be familiar with from Calculus class, were used to model changes in ATP concentration, lipids, and so on.</li>
+            <li>Brownian Dynamics, which simulated the chromosome as a physical chain of beads, where each bead represents 10 base pairs of DNA.</li>
+          </ol>
+
+          <p>The Reaction-Diffusion Equation works like this: Basically, they chopped up the entire digital cell into a 3D grid of cubes. Each cube measures 10 nanometers on each side. The whole cell is about 500 nanometers across, so there are tens of thousands of cubes in the cell&#8217;s interior. (This is a useful way to coarse grain the simulation; if the cubes were smaller, the simulation would take much longer to run.)</p>
+
+          <p>Each cube is a little box that contains some number of molecules. At every &#8220;step&#8221; in the simulation, only one of two things can happen to the molecules in each box: Either they react with a molecule in the same box, or they diffuse (&#8220;hop&#8221;) to an adjacent box. That&#8217;s it; the model is just rolling a die for each molecule at each time step in each box, and using those results to decide how each molecule changes over time.</p>
+
+          <p>(The reason this spatial model is important is because biology only works if molecules physically bump into each other. And so this spatial grid means that, unlike simpler models, a protein actually has to &#8220;diffuse&#8221; across boxes in the cell to encounter its reaction partner; only then can it react and do something useful.)</p>
+
+          <p>So anyway, each of these models is used to represent a different type of molecule. It&#8217;s not like there is a single, all-powerful simulation that they are running here; instead, they&#8217;re running these four models together, using a script that synchronizes their results with each other.</p>
+
+          <p>The Reaction-Diffusion equation is the main part of the simulation. It takes time steps of 50 microseconds of biological time. Every 12.5 milliseconds of biological time &#8212; meaning every 250 RDME steps &#8212; the simulation pauses so that the other models can synchronize based on the latest state of the simulation. The Brownian Dynamics part runs on a completely separate GPU, and only updates every four seconds of biological time.</p>
+
+          <p>So that&#8217;s the gist here. But let&#8217;s also be honest about what this simulation does NOT do:</p>
+
+          <ul>
+            <li>It does not include polysomes, which are a cluster of ribosomes that all latch onto a single mRNA and translate at the same time. Polysomes are really common inside of cells, but this simulation assumes that each mRNA can only be translated by one ribosome at a time.</li>
+            <li>It does not include polycistronic transcription. In bacteria, genes are often grouped next to each other on the chromosome and thus &#8220;transcribed&#8221; (or turned into mRNA) all at once, together. The majority of genes in <em>E. coli</em>, for example, are arranged in these operons, and the authors of this paper acknowledge that many Syn3A genes are likely co-transcribed the same way. But the simulation doesn&#8217;t capture it.</li>
+            <li>The authors manually tuned many parameters to get the model to make predictions that more closely resemble experiments. Earlier simulations were waaaayyyyy off from experimental results. For example, they adjusted the ratio of mRNA binding rates to ribosomes versus degradosomes because, in earlier simulations, mRNA was being degraded too quickly, before ribosomes could translate it, causing most proteins to be severely underproduced.</li>
+            <li>In the Brownian Dynamics model, the authors added a &#8220;fake&#8221; 12 pN physical force to push the two daughter chromosomes apart during division, because the real biological mechanism for chromosome partitioning in Syn3A is not known.</li>
+            <li>And some other things.</li>
+          </ul>
+
+          <p>That being said: This model is really cool! I love papers like this! I&#8217;m enamored by scientists who choose really difficult problems (like simulating an entire cell) and actually go after it and make progress!</p>
+
+          <p>This paper is amazing because it shows us what we are able to simulate well, and what we don&#8217;t yet understand, and to figure out which experiments we ought to perform to reconcile the two. So instead of framing this paper as &#8220;OH MY GOSH SCIENTISTS FIGURED OUT HOW TO SIMULATE AN ENTIRE CELL!&#8221; we should frame it as proof that there is still plenty of room at the bottom, many measurements to be made, and many avenues to explore as we seek to understand biology better.</p>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

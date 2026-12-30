@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="One of my favorite technologies, developed in recent years, is two-photon holographic optogenetics. It is a way to both stimulate and record activity from&#8230;">
+  <meta name="post-tag" content="x">
+  <title>Playing the Brain Like a Piano — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>Playing the Brain Like a Piano</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; September 21, 2025 &middot; 2 min read &middot; <a href="https://x.com/NikoMcCarty/status/1969782438143709333" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>One of my favorite technologies, developed in recent years, is two-photon holographic optogenetics.</p>
+
+          <p>It is a way to both stimulate and record activity from thousands of individual neurons in real-time; akin to playing the brain like a piano.</p>
+
+          <figure>
+            <video src="../images/notes/playing-brain-like-piano/1.mp4" poster="../images/notes/playing-brain-like-piano/1.webp" controls loop muted playsinline preload="none" aria-label="Image from the post &#8220;Playing the Brain Like a Piano&#8221;"></video>
+          </figure>
+
+          <p>Here is how it works:</p>
+
+          <p>In classical optogenetics, scientists coax cells to make an OPSIN protein that sits in the cell membrane. When the opsin is stimulated with a light, it opens up and ushers sodium ions into the cell, thus causing an action potential.</p>
+
+          <p>The method is quite crude. Scientists typically use LED lights to switch all the neurons with the opsin &#8220;on&#8221; or &#8220;off&#8221; in bulk. Two-photon holography improves this method significantly, bringing it down to both the single-neuron level and also adding a &#8220;recording&#8221; component.</p>
+
+          <p>There are three differences:</p>
+
+          <ol>
+            <li>The opsin protein is modified to respond to infrared, rather than visible, light. This is because infrared penetrates the brain more deeply than visible light, so scientists can &#8220;write&#8221; to a larger number of neurons in 3D space. These infrared opsins also only trigger an action potential if struck by two photons in quick succession (hence the term &#8216;two-photon&#8217;), which minimizes the number of off-target action potentials.</li>
+            <li>The neurons are also engineered to express a &#8220;recorder&#8221; protein, called a calcium sensor, that emits fluorescent light upon binding to calcium. (Calcium rushes into neurons during action potentials and is a proxy for neuronal activity.) By using both an opsin and calcium sensor, scientists can thus &#8220;read&#8221; and &#8220;write&#8221; to neurons at the same time by using two separate lasers. Infrared light is the &#8220;trigger,&#8221; then, and another wavelength of light is used to monitor the calcium sensors. Modern lasers can emit ~80 million pulses per second.</li>
+            <li>After putting these two proteins into neurons, scientists switvel a microscope overhead, zoom in on specific neurons, and mark their 3D coordinates on a computer. Based on the neurons&#8217; coordinates, an algorithm calculates a wave pattern that, as it propagates through the brain tissue, will focus energy only at those locations. (This is the holography bit.) A liquid crystal splits the laser beams into individual packets that travel to selected neurons.</li>
+          </ol>
+
+          <p>Two-photon holographic optogenetics can monitor &gt;3,000 neurons at once in 3D and activate several hundred more.</p>
+
+          <p>In 2019, Karl Deisseroth&#8217;s group at Stanford took some mice and taught them to recognize either horizontal or vertical stripes. They trained the animals to drink water only when they saw the vertical pattern and used the calcium sensors to record which neurons in the primary visual cortex fired in response to the visual cue.</p>
+
+          <p>Then, they blinded the mice (they couldn&#8217;t see anything) and used an infrared laser to &#8220;write&#8221; the same pattern they had observed, albeit using this two-photon holography technique. The animals drank water, exactly as if they had actually seen the image.</p>
+
+          <p>Adapted from my prior article on this technology, from 2022: <a href="https://www.thetransmitter.org/spectrum/switching-neurons-on-and-off-to-probe-autism-circuits/" target="_blank" rel="noopener">thetransmitter.org</a></p>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

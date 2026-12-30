@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 7 of great synthetic biology papers. &#8220;A fast, robust and tunable synthetic gene oscillator,&#8221; (2008).">
+  <meta name="post-tag" content="x">
+  <title>A Fast, Tunable Gene Oscillator — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>A Fast, Tunable Gene Oscillator</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; July 18, 2023 &middot; 3 min read &middot; <a href="https://x.com/NikoMcCarty/status/1681459654881050625" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>Day 7 of great synthetic biology papers.</p>
+
+          <p>&#8220;A fast, robust and tunable synthetic gene oscillator,&#8221; (2008).</p>
+
+          <p>A beautiful paper that used mathematical models to create a gene circuit that can oscillate very quickly in cells: Every 13 minutes.</p>
+
+          <figure>
+            <video src="../images/notes/fast-tunable-gene-oscillator/1.mp4" poster="../images/notes/fast-tunable-gene-oscillator/1.webp" controls loop muted playsinline preload="none" aria-label="Image from the post &#8220;A Fast, Tunable Gene Oscillator&#8221;"></video>
+          </figure>
+
+          <hr>
+
+          <p>On Day 2, I talked about two of the earliest examples of synthetic gene circuits, called the toggle switch and repressilator. Both of these circuits, made from just a few genes, were published in Nature in 2000.</p>
+
+          <p>But they were not tunable. These gene circuits worked at one pace, and that&#8217;s all. So this is a good time to highlight an important distinction between silicon circuits and biological circuits.</p>
+
+          <p>Silicon, of course, is very fast. Biology is very slow. A circuit in a living cell does not behave at all like an electrical circuit. Gene circuits work slowly because cells take a long time to turn DNA into RNA and then to turn RNA into proteins, which are the main functional units of a cell.</p>
+
+          <p>In bacteria, it takes about two minutes to go from DNA &#8594; protein. This fundamentally limits the timescales of circuits encoded in DNA. (See <a href="https://www.cell.com/cell/pdf/S0092-8674(16)30208-2.pdf" target="_blank" rel="noopener">cell.com</a>)</p>
+
+          <p>Now, back to the story. In 2002, some of the same people behind the toggle switch published a paper about a hypothetical oscillator. They sketched out a gene circuit that would cause cells to ramp the levels of a specific protein UP UP UP and then DOWN DOWN DOWN in a defined time period. And the cells would do this again and again, repeatedly.</p>
+
+          <p>In 2002, though, this oscillator circuit was too difficult to build. And so it remained a mathematical idea; a biophysical possibility for the future. (<a href="https://pubmed.ncbi.nlm.nih.gov/11955179/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov</a>)</p>
+
+          <p>Six years later, it became real. This paper, led by Jeff Hasty (now a professor at UCSD), describes a synthetic gene oscillator made from just three genes:</p>
+
+          <p>araC, which encodes a protein that binds to a specific DNA sequence, called a promoter, to ACTIVATE a gene. It only does this when in the presence of a molecule called ARABINOSE.</p>
+
+          <p>lacI, which encodes a protein that binds to a promoter to REPRESS a gene. The LacI protein only does this in the absence of a molecule called IPTG.</p>
+
+          <p>And, finally, yemGFP. This gene encodes a protein, called green fluorescent protein, that glows a pretty color!</p>
+
+          <hr>
+
+          <p>Hasty and co. did something really clever. They combined the promoters that LacI and AraC bind to into a single DNA sequence. They made a sort of hybrid promoter. And then they stuck this promoter in front of the lacI, araC, and the gene that makes the pretty color protein.</p>
+
+          <p>What this means is that when arabinose is floating around the cell, AraC activates itself, activates lacI, and also switches on GFP expression.</p>
+
+          <p>Now, if IPTG is not floating around the cell, then LacI is trying to block those same genes! It is competing with AraC to regulate the same genes, at the same time, in a sort of arms race.</p>
+
+          <p>This arms race, or &#8220;feedback,&#8221; means that the rate at which the fluorescent protein goes UP UP UP and DOWN DOWN DOWN can be tuned by adjusting the ratios of just two chemicals: IPTG and arabinose.</p>
+
+          <p>If you add IPTG, LacI gets shut down and AraC wins. And so on. It&#8217;s just an arms race, inside of cells.</p>
+
+          <p>When the researchers grew cells with different amounts of these two chemicals, they found that they could shift the oscillatory period between 13 minutes and 58 minutes. Temperature also changed the oscillations. Cells grown at higher temperatures divide faster, and this increases the oscillatory period.</p>
+
+          <p>All of this was also modelled mathematically. Hasty &amp; co. sketched out the underlying biochemical reactions. Their model accounts for transcription rates, translation rates, protein folding, and so on. And it really nicely predicts the behavior of cells endowed with this gene circuit.</p>
+
+          <p>The lesson here is this: Cells are made from physical parts. These parts can be modeled using mathematics. Cells can be &#8220;programmed&#8221; with gene circuits in a predictable fashion. And that&#8217;s powerful stuff.</p>
+
+          <p>Paper: <a href="https://www.nature.com/articles/nature07389" target="_blank" rel="noopener">nature.com</a></p>
+
+          <p>Here is the gene circuit:</p>
+
+          <p>And here is the model, showing&#8230;</p>
+
+          <p>MORE IPTG = Faster oscillations (AraC wins, GFP is activated).</p>
+
+          <p>MORE ARABINOSE = Slower oscillations (AraC produces lots of LacI, which shuts down GFP. Repression wins the arms race.)</p>
+
+          <figure>
+            <img src="../images/notes/fast-tunable-gene-oscillator/2.webp" alt="Image from the post &#8220;A Fast, Tunable Gene Oscillator&#8221;" loading="lazy" width="512" height="348">
+          </figure>
+
+          <figure>
+            <img src="../images/notes/fast-tunable-gene-oscillator/3.webp" alt="Image from the post &#8220;A Fast, Tunable Gene Oscillator&#8221;" loading="lazy" width="606" height="651">
+          </figure>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

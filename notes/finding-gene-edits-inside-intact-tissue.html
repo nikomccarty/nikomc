@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="It is now possible to directly read and locate precise gene-editing events inside of intact tissue at single-cell resolution.">
+  <meta name="post-tag" content="x">
+  <title>Finding Gene Edits Inside Intact Tissue — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>Finding Gene Edits Inside Intact Tissue</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; September 23, 2025 &middot; 2 min read &middot; <a href="https://x.com/NikoMcCarty/status/1970552259676381324" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>It is now possible to directly read and locate precise gene-editing events inside of intact tissue at single-cell resolution.</p>
+
+          <p>TL;DR: You can deliver a base editor to the liver and then figure out where it made edits across all the cells in the organ.</p>
+
+          <figure>
+            <img src="../images/notes/finding-gene-edits-inside-intact-tissue/1.webp" alt="Image from the post &#8220;Finding Gene Edits Inside Intact Tissue&#8221;" loading="lazy" width="764" height="878">
+          </figure>
+
+          <p>Before now, there were two main ways to quantify gene-editing: Bulky and tedious.</p>
+
+          <p>For the &#8220;bulk&#8221; approach, you inject a mouse with an AAV carrying your base-editing payload, say, and then kill that mouse later. You cut out its liver (or brain, or whatever), put it in a blender, and sequence all the DNA therein. This gives the AVERAGE fraction of edited alleles in the organ, but removes spatial information.</p>
+
+          <p>The tedious approach is microdissections. Instead of dropping the liver into a blender, you cut it into ultra-thin slices and then use a laser to cut out individual cells. By sequencing just those cells, you can figure out which got the genetic edits. So tedious!</p>
+
+          <p>A new paper in Nature Biomedical Engineering solves this problem using a technique called in situ sequencing, or ISS. This is a way to &#8220;read&#8221; genetic edits in single cells without ever cutting out those cells.</p>
+
+          <p>First, they take the tissue and fix it on a slide, so the cells stay in place. Next, they wash these cells with a short strand of DNA, designed to bind exactly where the gene-editing tool cuts. Attached to that DNA strand is a special probe, called a padlock. This padlock is designed, at the molecular level, to CLOSE only if the short DNA sequence exactly matches the gene-editing location. When this probe closes &#8212; only in edited cells &#8212; it becomes circular.</p>
+
+          <p>Next, the scientists &#8220;amplify&#8221; only the circular DNA (again, INSIDE the cells) and sequence them using a miniature version of sequencing-by-synthesis chemistry. The final result is that you can figure out which alleles got edited in which cells, across the entire organ.</p>
+
+          <p>In mouse brains, these scientists saw higher editing in neurons than astrocytes, for example. And when they injected macaques with lipid nanoparticles carrying base editors, they found that editing was surprisingly uniform across the entire organ (a good sign that the technology &#8220;could be used to address a wide spectrum of metabolic liver diseases,&#8221; as the authors write.)</p>
+
+          <p>Another important finding (in mice and macaques) is this: &#8220;&#8230;in experiments where repeated doses of RNA-LNP are administered, the initial dose does not affect the editing efficiency and distribution of the subsequent dose.&#8221;</p>
+
+          <p>This is a nice paper, and well worth reading. It will be good to have more rigorous methods for quantifying gene-editing efficiencies, because these metrics have been so scattered from one paper to the next. It has been really difficult to come up with high-quality benchmarks.</p>
+
+          <figure>
+            <img src="../images/notes/finding-gene-edits-inside-intact-tissue/2.webp" alt="Image from the post &#8220;Finding Gene Edits Inside Intact Tissue&#8221;" loading="lazy" width="1200" height="1158">
+          </figure>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

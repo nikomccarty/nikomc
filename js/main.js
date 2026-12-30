@@ -61,8 +61,9 @@
   }
 
   /* --------------------------------------------------------
-     Text search and the All / Essays / From X filter on the
-     archive page (essays.html). essays.html#x opens on From X.
+     Text search and the Essays / From X / All filter on the
+     archive page (essays.html). It opens on Essays;
+     essays.html#x opens on From X, and #all on everything.
   -------------------------------------------------------- */
   var searchInput = document.getElementById('search-input');
   var postList    = document.getElementById('post-list');
@@ -72,7 +73,7 @@
     var items = Array.prototype.slice.call(postList.querySelectorAll('li[data-tag]'));
 
     var filterButtons = Array.prototype.slice.call(document.querySelectorAll('#post-filter button'));
-    var filter = 'all';
+    var filter = 'essay';
 
     function applySearch() {
       var query   = searchInput ? searchInput.value.toLowerCase().trim() : '';
@@ -108,14 +109,14 @@
     function filterFromHash() {
       var name = window.location.hash.slice(1);
       var known = filterButtons.some(function (b) { return b.getAttribute('data-filter') === name; });
-      setFilter(known ? name : 'all');
+      setFilter(known ? name : 'essay');
     }
 
     filterButtons.forEach(function (b) {
       b.addEventListener('click', function () {
         var name = b.getAttribute('data-filter');
         setFilter(name);
-        history.replaceState(null, '', name === 'all' ? window.location.pathname : '#' + name);
+        history.replaceState(null, '', name === 'essay' ? window.location.pathname : '#' + name);
       });
     });
 

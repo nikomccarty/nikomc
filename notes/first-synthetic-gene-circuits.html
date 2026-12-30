@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 3 of synthetic biology. Early gene circuits. &#8220;A synthetic oscillatory network of transcriptional regulators&#8221; by Elowitz &amp; Leibler">
+  <meta name="post-tag" content="x">
+  <title>The First Synthetic Gene Circuits — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>The First Synthetic Gene Circuits</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; July 14, 2023 &middot; 4 min read &middot; <a href="https://x.com/NikoMcCarty/status/1679972123714920450" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>Day 3 of synthetic biology. Early gene circuits.</p>
+
+          <p>&#8220;A synthetic oscillatory network of transcriptional regulators&#8221; by Elowitz &amp; Leibler</p>
+
+          <figure>
+            <img src="../images/notes/first-synthetic-gene-circuits/1.webp" alt="Image from the post &#8220;The First Synthetic Gene Circuits&#8221;" loading="lazy" width="693" height="505">
+          </figure>
+
+          <p>&#8220;Construction of a genetic toggle switch in <em>Escherichia coli</em>&#8221; by Gardner, Cantor &amp; Collins</p>
+
+          <p>The papers that made synthetic biology mainstream.</p>
+
+          <hr>
+
+          <p>St&#233;phane Leduc, a French chemist, was the first to coin the phrase &#8220;synthetic biology.&#8221; He wanted to model biology as a series of chemical and physical forces and he tried (unsuccessfully) to create life, in the early 1900s, by mixing various chemicals.</p>
+
+          <p>Leduc did his experiments before we knew about the gene, or what it is made from, or just about anything else that we now take for granted in biology.</p>
+
+          <p>But as biology progressed, and scientists developed increasingly powerful tools to unravel the inner workings of living cells (including DNA sequencing, -omics technologies, and so on), they soon realized that Leduc was, perhaps, ahead of his time. Biology could be modeled using mathematics. And cells contain biochemical gene circuits that behave much like electrical circuits (albeit slower.)</p>
+
+          <p>In 1995, a paper in the journal Science studied how bacteriophage lambda, a virus that infects <em>E. coli</em>, makes a decision about whether to lyse a cell (make lots of viruses and then burst out all at once) or enter a lysogenic phase (incorporate the viral genome into the host cell&#8217;s genome, and stay for awhile.)</p>
+
+          <p>The authors, at Stanford, sketched out this decision-making gene circuit using notation, and images, that would look remarkably familiar to an electrical engineer. And they modeled this circuit&#8217;s behavior using mathematics, much like Leduc had predicted might be possible. (See <a href="https://www.science.org/doi/abs/10.1126/science.7624793" target="_blank" rel="noopener">science.org</a>)</p>
+
+          <p>The next step, of course, was to take these models, and see whether it&#8217;d be possible to use them to build new types of gene circuits&#8230;synthetically.</p>
+
+          <p>In 2000, two groups independently built early demonstrations of synthetic gene circuits: the Repressilator and the Toggle Switch.</p>
+
+          <p>Let&#8217;s start with the toggle switch, which was developed by Timothy Gardner, Charles Cantor and James Collins at Boston University. A schematic, showing how this gene circuit works, is below (see Figure 1.)</p>
+
+          <p>The basic idea is this:</p>
+
+          <p>Take two genes, let&#8217;s call them A and B, that produce proteins that repress the other gene. Said another way, Gene A makes Protein A that represses Gene B, and vice versa. A toggle switch is made from two mutually-inhibiting repressors.</p>
+
+          <p>Now, the interesting bit is that Protein A and Protein B can be deactivated with a small molecule or heat, respectively. A small molecule stops Protein A from inhibiting Gene B, whereas heat stops Protein B from inhibiting Gene A. This leads to some fun behaviors.</p>
+
+          <p>If Gene B is placed next to a gene that encodes a green fluorescent protein, for instance, and then you add a small molecule to the cells, they will slowly turn green. But if you expose those same cells to heat, Protein A becomes &#8220;dominant,&#8221; Gene B is repressed, and the green glow fades away. These are the basics of the toggle switch.</p>
+
+          <p>The repressilator was published at the same time as the toggle switch. It was developed by Michael Elowitz and Stanislas Leibler, two physicists at Princeton University.</p>
+
+          <p>This synthetic gene circuit is slightly more complex, because it contains three genes that all mutually repress each other. So now there is a Gene A, B, and C. (Their real names are TetR, cI, and LacI.) Here, again, Gene A encodes a protein that blocks Gene B, which encodes a protein that blocks Gene C, and so on, in a perpetual sort of inhibitory circle.</p>
+
+          <p>Now, if you put all of these mutually-inhibiting genes into an <em>E. coli</em> bacterium, and you connect the GFP gene to one of the three repressors (such that when Gene A is active, say, GFP is also switched &#8220;on&#8221;), then the bacteria do something really exciting: They blink, in a way; they become brighter and brighter and brighter, and then dimmer and dimmer, in roughly 150 minute increments. This is the time that it takes for Gene A to repress Gene B, to repress Gene C, and then get back to Gene A, and so on. (See Figure 2 below.)</p>
+
+          <p>Now, a reasonable question to ask is: If Gene A is switched &#8216;on,&#8217; and it blocks Gene B, then how come Gene B ever switches on at all? Wouldn&#8217;t Gene A just keep on blocking Gene B, and the cells would always be green?</p>
+
+          <p>Well, Elowitz and Leibler thought about that. They connected each repressor protein to a carboxy-terminal tag, which speeds up its degradation in cells. This means that, while Protein A is blocking Gene B, it is also &#8212; in turn &#8212; being destroyed by the cell! And when the levels of Protein A fall juuuust enough, Gene B is able to switch &#8216;on&#8217; and take over.</p>
+
+          <p>These two papers really established the modern field of synthetic biology. And it&#8217;s interesting that each of these papers, in a way, charted a course for the next twenty-plus years.</p>
+
+          <p>On day one, I wrote about how early synthetic biologists explained that there are two main outcomes for synthetic biology. It could either:</p>
+
+          <ol>
+            <li>Be used to build natural gene circuits, from the ground up, to figure out how they work. Or&#8230;</li>
+            <li>It could be used to endow living cells with new functions, which might have potential in biotechnology or medicine.</li>
+          </ol>
+
+          <p>Elowitz&#8217;s work became synonymous with #1, and Collins&#8217; work with #2.</p>
+
+          <p>The repressilator paper ends with a nod toward natural gene circuits and basic research:</p>
+
+          <p>&#8220;It would be interesting to see whether one could build an artificial analogue of the circadian clock, and, if so, whether such an analogue would display the noise resistance and temperature compensation of its natural counterpart.&#8221;</p>
+
+          <p>The toggle switch paper ends, instead, with a nod toward biotechnology:</p>
+
+          <p>&#8220;As a practical device, the toggle switch&#8230;may find applications in gene therapy and biotechnology. Finally, as a cellular memory unit, the toggle forms the basis for `genetic applets&#8217; &#8212; self-contained, programmable, synthetic gene circuits for the control of cell function.&#8221;</p>
+
+          <p>Until next time.</p>
+
+          <hr>
+
+          <p>Caltech lecture notes on the repressilator: <a href="http://be150.caltech.edu/2020/content/lessons/08_repressilator.html" target="_blank" rel="noopener">be150.caltech.edu</a></p>
+
+          <p>Repressilator: <a href="https://www.nature.com/articles/35002125" target="_blank" rel="noopener">nature.com</a></p>
+
+          <p>Full PDF: <a href="https://courses.cs.washington.edu/courses/cse586/10au/repressilator.pdf" target="_blank" rel="noopener">courses.cs.washington.edu</a></p>
+
+          <p>Toggle Switch: <a href="https://www.nature.com/articles/35002131" target="_blank" rel="noopener">nature.com</a></p>
+
+          <p>Full PDF: <a href="https://www.dna.caltech.edu/courses/cs191/paperscs191/GardnerBistable2000.pdf" target="_blank" rel="noopener">dna.caltech.edu</a></p>
+
+          <p>YouTube video about these genetic circuits: <a href="https://www.youtube.com/watch?v=0ksvU6Bckbk" target="_blank" rel="noopener">youtube.com</a></p>
+
+          <figure>
+            <img src="../images/notes/first-synthetic-gene-circuits/2.webp" alt="Image from the post &#8220;The First Synthetic Gene Circuits&#8221;" loading="lazy" width="950" height="758">
+          </figure>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

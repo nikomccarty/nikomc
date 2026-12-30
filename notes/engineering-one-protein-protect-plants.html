@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A new paper describes a rational way to engineer a SINGLE PROTEIN in plants to protect them against a wide range of pathogens.">
+  <meta name="post-tag" content="x">
+  <title>Engineering One Protein to Protect Plants — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>Engineering One Protein to Protect Plants</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; July 31, 2025 &middot; 2 min read &middot; <a href="https://x.com/NikoMcCarty/status/1950944557677592592" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>A new paper describes a rational way to engineer a <em>SINGLE PROTEIN</em> in plants to protect them against a wide range of pathogens.</p>
+
+          <p>The article features some synthetic biology experiments, a bit of computational modeling, and it&#8217;s about plants. That makes it a winner in my book!</p>
+
+          <figure>
+            <img src="../images/notes/engineering-one-protein-protect-plants/1.webp" alt="Image from the post &#8220;Engineering One Protein to Protect Plants&#8221;" loading="lazy" width="576" height="805">
+          </figure>
+
+          <p>I&#8217;m going to break down exactly what the authors did. But first, some context: Many plants recognize that they are being &#8220;invaded&#8221; by a pathogen by sensing a particular, small protein called flg22. The flg22 protein is part of the bacterial flagellum, the whip-like tail that many microbes use to move around.</p>
+
+          <p>Plants detect flg22 using a protein called FLS2. The gist is that FLS2 grabs onto flg22, and then this new complex latches onto <em>another</em> plant protein, called BAK1, that triggers an immune response.</p>
+
+          <p>The problem is that there&#8217;s an arms race between flg22 and FLS2. Not all FLS2 proteins can detect all flg22 proteins because pathogens evolve to evade detection. And even if a mutated version of flg22 <em>is</em> detected by a plant, sometimes they mess up the physical way that FLS2 latches onto BAK1.</p>
+
+          <p>This arms race plays out in the real-world. Many important crops, including tomatoes, get infected by a soil-borne pathogen, called Ralstonia solanacearum, that enters through plant roots, moves into the xylem, and then multiplies. Infected plants can&#8217;t transport water, so they wilt and die. This single pathogen can infect OVER 200 SPECIES of plants and causes a few billion dollars in damage each year.</p>
+
+          <p>For this paper, then, researchers figured out a way to engineer FLS2 proteins to have a vastly &#8220;expanded range&#8221; of pathogen detection. Here&#8217;s how they did it:</p>
+
+          <p>First, they studied unusual FLS2 variants from wild plants, like grapes, oak trees, and jasmine. They found a few variants that can naturally detect multiple variants of flg22. They modelled these FLS2 variants using AlphaFold3 and used the computationally-generated structures to figure out which amino acids in FLS2 were likely to interact with BOTH flg22 and BAK1, and thus trigger the immune response.</p>
+
+          <p>Then, using those predictions, they began swapping out amino acids in FLS2 to try to make <em>new</em>, non-evolved variants that can detect even more types of flg22. And they succeeded; some of the engineered FLS2 proteins that could sense multiple different pathogens.</p>
+
+          <p>And finally (and this is the most important part): They showed that AlphaFold3 can predict whether a given FLS2 protein will recognize a particular flg22 variant, based on how tightly the two proteins are predicted to interact. In other words, we can now design plant immune receptors to protect plants from particular pathogens de novo, using computers rather than trial-and-error.</p>
+
+          <p>Now, you may be thinking to yourself: But Niko, who gives a damn? It takes a billion years to bring a crop through field trials and get it approved, let alone convince people to eat it. And yes, I get that, but these engineered FLS2 proteins are only a few mutations away from their &#8220;natural&#8221; counterparts. And that means we can use gene-editing to introduce these mutations into plants, and the resulting crops would be regulated (in the U.S.) as &#8220;gene-edited&#8221; rather than &#8220;transgenic,&#8221; which has lower burdens to market.</p>
+
+          <p>Hope you enjoyed, and thanks for reading.</p>
+
+          <figure>
+            <img src="../images/notes/engineering-one-protein-protect-plants/2.webp" alt="Image from the post &#8220;Engineering One Protein to Protect Plants&#8221;" loading="lazy" width="685" height="953">
+          </figure>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

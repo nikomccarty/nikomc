@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 6 of great synthetic biology papers. &#8220;A Synthetic Genetic Edge Detection Program,&#8221; (2009).">
+  <meta name="post-tag" content="x">
+  <title>Bacteria That Detect Edges — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>Bacteria That Detect Edges</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; July 17, 2023 &middot; 3 min read &middot; <a href="https://x.com/NikoMcCarty/status/1681070941898416128" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>Day 6 of great synthetic biology papers.</p>
+
+          <p>&#8220;A Synthetic Genetic Edge Detection Program,&#8221; (2009).</p>
+
+          <p>Multiple genetic circuits were added to <em>E. coli</em> cells, endowing them with the ability to sense light, communicate with each other, and identify the light-dark edges.</p>
+
+          <figure>
+            <img src="../images/notes/bacteria-detect-edges/1.webp" alt="Image from the post &#8220;Bacteria That Detect Edges&#8221;" loading="lazy" width="589" height="717">
+          </figure>
+
+          <p>A classic.</p>
+
+          <hr>
+
+          <p>Yesterday, I told you about the <a href="https://x.com/iGEM" target="_blank" rel="noopener">@iGEM</a> competition, and how students from UCSF and UT-Austin helped engineer <em>E. coli</em> into a sort of photographic film.</p>
+
+          <p>The truth is more complex, though: That iGEM team was actually working on this paper, the Edge Detector, but they were unable to get it to work.</p>
+
+          <p>Jeff Tabor, a member of the team (now a professor at Rice University), worked on the edge detector idea while in Andrew Ellington&#8217;s lab at UT Austin, but later joined Chris Voigt&#8217;s lab (then at UCSF) as a postdoctoral fellow to finish up the project. This paper was finally published in Cell in 2009.</p>
+
+          <p>The Edge Detector was, at the time, an incredibly complex genetic circuit. It was made by stitching together several smaller circuits. Getting this to work in living cells required the addition of many genes, and I&#8217;ll do my best to break it down and explain the basic principles.</p>
+
+          <hr>
+
+          <p>In computer science, edge detection algorithms are used to pick out the boundaries of objects within an image. They work by &#8220;scanning for a white pixel&#8221; in a digital image, &#8220;and then comparing the intensity of that pixel to its eight neighboring pixels,&#8221; the study authors wrote.</p>
+
+          <p>&#8220;If any of the neighbors is black, the algorithm classifies those pixels as being part of an edge. The serial nature of this search process results in a computation time that increases linearly with the number of pixels in the image.&#8221;</p>
+
+          <p>The question is, could such an algorithm be implemented in billions of cells at the same time? Could individual bacteria detect light and then communicate with neighbors to &#8220;find&#8221; an edge?</p>
+
+          <p>Yes. And here&#8217;s how the biological edge detector works:</p>
+
+          <p>First, you grow bacteria on an agar plate. The cells divide, grow, and form a lawn.</p>
+
+          <p>In the next step, a pattern of light is projected onto the cells. This pattern could be a star, or a circle, or an outline of George Washington. Anything with edges, really (see Figure 1 below).</p>
+
+          <p>Now, each bacterium carries genetic circuits, which are stitched together, such that a cell IN THE DARK is programmed to produce a diffusible signal.</p>
+
+          <p>This signal, a small molecule, exits out from the cells and seeps into the lawn of bacteria. When it encounters a cell IN THE LIGHT, that cell produces a BLACK PIGMENT. The edge appears.</p>
+
+          <p>The genetic pseudocode works out to something like:</p>
+
+          <ul>
+            <li>IF NOT light, produce signal.</li>
+            <li>IF signal AND light, produce pigment.</li>
+          </ul>
+
+          <p>And that&#8217;s it. This edge detection system was made by piecing together three different &#8220;genetic modules&#8221; &#8212; a dark sensor (which I described how to make yesterday), a form of cell-cell communication (via the diffusible signals), and X AND (NOT Y) genetic logic, to switch on the black pigment.</p>
+
+          <p>The full genetic circuit is presented below, as Figure 2. If this is your first time looking at a genetic circuit diagram, then let me explain what all the different components mean! Click on Figure 2 to enlarge it, and follow along&#8230;</p>
+
+          <p>A big arrow denotes a coding sequence; basically, a sequence of DNA that encodes a protein. The name of the gene is usually written on the arrow. In this case, luxI is a gene that encodes an enzyme that synthesizes acyl-homoserine-lactone, the small diffusible molecule.</p>
+
+          <p>Little circles or pentagons denote different types of molecules.</p>
+
+          <p>The small arrow next to each coding sequence denotes a promoter, which is a DNA sequence that proteins bind to in order to control gene expression.</p>
+
+          <p>Any arrows drawn between two objects denote movement or some kind of positive interaction, such as turning a promoter ON. If you see an arrow with a flat end, that means it is REPRESSING or turning a gene OFF.</p>
+
+          <p>The dotted lines near the top of the image represent the cell membrane. The AHL molecules move in and out of cells, through the membrane.</p>
+
+          <p>Until next time.</p>
+
+          <p>Paper: <a href="https://www.cell.com/cell/fulltext/S0092-8674(09)00509-1" target="_blank" rel="noopener">cell.com</a></p>
+
+          <figure>
+            <img src="../images/notes/bacteria-detect-edges/2.webp" alt="Image from the post &#8220;Bacteria That Detect Edges&#8221;" loading="lazy" width="865" height="221">
+          </figure>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

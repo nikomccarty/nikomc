@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An orthogonal polymerase for hypermutation in E. coli. Often, we want to mutate genes really quickly to make better variants. Jason Chin&#8217;s group created a&#8230;">
+  <meta name="post-tag" content="x">
+  <title>A Polymerase for Rapid Mutation in E. coli — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>A Polymerase for Rapid Mutation in <em>E. coli</em></h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; March 3, 2026 &middot; 2 min read &middot; <a href="https://x.com/NikoMcCarty/status/2028851660542640358" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>An orthogonal polymerase for hypermutation in <em>E. coli</em>.</p>
+
+          <p>Often, we want to mutate genes really quickly to make better variants. Jason Chin&#8217;s group created a molecular tool to increase <em>E. coli</em> mutation rates by six orders of magnitude.</p>
+
+          <figure>
+            <img src="../images/notes/polymerase-rapid-mutation-e-coli/1.webp" alt="Image from the post &#8220;A Polymerase for Rapid Mutation in E. coli&#8221;" loading="lazy" width="557" height="776">
+          </figure>
+
+          <p>First, they took two genes from bacteriophage &#934;29, a virus that does not naturally infect <em>E. coli</em>. One gene primes the cell for DNA replication (called the &#8220;terminal protein&#8221;), and the other copies the DNA (called &#8220;polymerase&#8221;). They engineered the latter protein to make <em>more</em> mistakes than it naturally would. This polymerase, as it runs along a strand of DNA, has an error rate of about 10&#8315;&#8308; per base per generation, meaning it makes one error every 1,000 bases of DNA, every ten cell divisions. (This mutation rate is about one-million-fold higher than the natural error rate in <em>E. coli</em>.) Importantly, this error-prone polymerase will only copy linear DNA that has been introduced into the cell by the scientist; it doesn&#8217;t touch the host cell&#8217;s genome.</p>
+
+          <p>But why is this needed? Can&#8217;t we just mutate genes in a test tube instead? Yes, of course! But there are two big advantages with doing hypermutations inside <em>living cells</em>:</p>
+
+          <ol>
+            <li>Scale: A small tube contains billions of cells, each running its own mutation experiments in parallel.</li>
+            <li>Selection: Living cells act as a sort of &#8220;auto-selection&#8221; mechanism. The very fact that they are &#8220;alive&#8221; tells us that a mutated gene is &#8220;acceptable.&#8221; If you evolve a gene that works really well <em>in vitro</em> and then try putting it into a living cell, it might kill the cell! But if <em>E. coli</em> makes mutations itself, and continues growing, then you already know that the mutation did not kill the cell. This is valuable info.</li>
+          </ol>
+
+          <p>Of course, this new paper isn&#8217;t the first to do orthogonal hypermutations in living cells. Chang Liu&#8217;s laboratory, at UC Irvine, made a similar tool, called OrthoRep, many years ago. But OrthoRep only works in yeast. And the nice thing about using <em>E. coli</em> is that they can grow to much higher densities in tubes and, thus, you can run more evolution experiments in parallel.</p>
+
+          <p>Last year, Peter Schultz&#8217;s group also reported a continuous hypermutation tool for <em>E. coli</em>, using a T7 polymerase and replisome. Their system reportedly introduced mutations ~100,000-times faster than the normal mutation rate. But the problem with their approach is that it seems to leak with the genome; it kills cells from time to time.</p>
+
+          <p>This new tool appears to be fully orthogonal, doesn&#8217;t damage the host genome, works in <em>E. coli</em>, has a very high mutation rate, and only requires two genes to function (so it&#8217;s lightweight and thus easy to engineer.)</p>
+
+          <p>We can do so many things with this. We could evolve thousands of nanobodies in parallel, screening each for binding affinity and stability and then using the data to train predictive models. Or, we could evolve entire biosynthetic pathways to optimize chemical production. Etc etc.</p>
+
+          <p>Paper: <a href="https://www.nature.com/articles/s41587-025-02944-x" target="_blank" rel="noopener">nature.com</a></p>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

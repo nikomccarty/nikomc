@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="We need better tools to track RNA transcripts, in living cells and animals, across space and time. This new paper, which uses bioluminescence to pinpoint&#8230;">
+  <meta name="post-tag" content="x">
+  <title>Tracking Single mRNAs With Bioluminescence — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>Tracking Single mRNAs With Bioluminescence</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; November 19, 2024 &middot; 2 min read &middot; <a href="https://x.com/NikoMcCarty/status/1858881433903002108" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p>We need better tools to track RNA transcripts, in living cells and animals, across space and time. This new paper, which uses bioluminescence to pinpoint individual mRNAs, is a simple &#8212; yet elegant &#8212; way to do that.</p>
+
+          <p>Historically, methods to track RNA in cells have relied on fluorescent probes. These probes grab onto mRNA and, when &#8220;excited&#8221; with external light, emit photons at a distinct, detectable wavelength.</p>
+
+          <figure>
+            <video src="../images/notes/tracking-single-mrnas-bioluminescence/1.mp4" poster="../images/notes/tracking-single-mrnas-bioluminescence/1.webp" controls loop muted playsinline preload="none" aria-label="Image from the post &#8220;Tracking Single mRNAs With Bioluminescence&#8221;"></video>
+          </figure>
+
+          <p>Excitation light, though, can cause lots of background noise or damage tissues. Light also doesn&#8217;t penetrate deeply into the body! So you can&#8217;t really use it to excite probes in an animal, and then get the signal back out again.</p>
+
+          <p>This new paper gets around some of these problems by using a bioluminescent technology, called &#8220;RNA lanterns,&#8221; to track transcripts without using any external light. It works in cell culture and in living mice.</p>
+
+          <p>Here&#8217;s how&#8230;</p>
+
+          <p>First, the researchers split up a luciferase enzyme, called NanoLuc, into two halves. Each half was then fused to an RNA-binding protein &#8212; either MCP or PCP &#8212; which specifically bind to RNA aptamers, called MS2 and PP7, respectively.</p>
+
+          <p>Next, the researchers encode these RNA aptamers into their target RNA molecule&#8217;s sequence. When the RNA is transcribed, the NanoLuc halves basically &#8216;spot&#8217; these aptamers and then grab onto them. When that happens, the two NanoLuc halves join together and a &#8220;pinprick&#8221; of light is emitted &#8212; bioluminescence. (In the GIF below, each dot is one mRNA transcript.)</p>
+
+          <p>Using these RNA Lanterns, you can basically track a single type of RNA transcript in real-time (unfortunately, it can&#8217;t be used to track hundreds of individual mRNAs in real-time and in living animals, which should be a future goal!) Previous papers have done similar things, but I think this is the first paper to do this using a single RNA aptamer, rather than a bunch of copies of them, to get a detectable signal. The researchers optimized the components a bunch; their RNA &#8216;tag&#8217; is just 69 nucleotides in length, and they report a 330-fold increase over background compared to old versions of the technology.</p>
+
+          <p>This system was tested in mammalian cells and live mice. For the latter, cells expressing the RNA lantern and tagged RNAs were implanted into the animals, and bioluminescent signals were detected within 30 seconds of transcription.</p>
+
+          <p>Full paper: <a href="https://www.nature.com/articles/s41467-024-54263-5#Sec36" target="_blank" rel="noopener">nature.com</a></p>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
