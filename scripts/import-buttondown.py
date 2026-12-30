@@ -417,7 +417,7 @@ def build_page(title, body, slug, guid, when):
     return f"{head}{top}\n{body}\n{bottom}"
 
 
-ENTRY = re.compile(r'          <li data-tag="essay".*?</li>\n', re.S)
+ENTRY = re.compile(r'          <li data-tag="[^"]*".*?</li>\n', re.S)      # essays and posts from X
 
 
 def add_to_archive(archive, title, slug, when):
@@ -437,7 +437,8 @@ def add_to_archive(archive, title, slug, when):
 
 
 def archive_titles(archive):
-    return [html.unescape(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'class="post-title"><a [^>]*>(.*?)</a>', archive)]
+    """Titles of the essays. Posts from X (notes/) don't count: an email may share a title with one."""
+    return [html.unescape(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'class="post-title"><a href="essays/[^>]*>(.*?)</a>', archive)]
 
 
 def make_slug(link, title):

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="&#8220;CRISPR&#8211;Cas encoding of a digital movie into the genomes of a population of living bacteria,&#8221; by Shipman et al. (2017).">
+  <meta name="post-tag" content="x">
+  <title>Storing a Movie in Living Bacteria — Niko McCarty</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J0ZM0DTYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3J0ZM0DTYT');
+  </script>
+</head>
+<body>
+  <div class="ap-banner">
+    <p><span class="ap-long">For great writing about biology, subscribe to </span><span class="ap-short">Subscribe to </span><a href="https://www.asimov.press/subscribe" target="_blank" rel="noopener">Asimov Press</a></p>
+  </div>
+  <div class="page">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <p class="site-name"><a href="../index.html">Niko McCarty</a></p>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z"/></svg>
+            <svg class="icon-sun"  viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><line x1="8" y1="1" x2="8" y2="3"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="4.5" y2="4.5"/><line x1="11.5" y1="11.5" x2="13" y2="13"/><line x1="13" y1="3" x2="11.5" y2="4.5"/><line x1="4.5" y1="11.5" x2="3" y2="13"/></svg>
+            <span class="to-dark">Dark mode</span><span class="to-light">Light mode</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+            <svg class="icon-open"  viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6"  x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="4" y1="4" x2="18" y2="18"/><line x1="18" y1="4" x2="4" y2="18"/></svg>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Site navigation">
+          <a href="../about.html">About</a>
+          <a href="../essays.html" class="active">Essays</a>
+          <a href="../writing.html">Published Writing</a>
+          <a href="../microgrants.html">Microgrants</a>
+          <a href="../research.html">Research</a>
+          <a href="../bookshelf.html">Bookshelf</a>
+          <a href="../reading-guides.html">Reading Guides</a>
+          <a href="https://press.asimov.com" target="_blank" rel="noopener">Asimov Press ↗</a>
+          <a href="https://www.youtube.com/channel/UCM1p08OWIP7nt_BOh-oBcNw" target="_blank" rel="noopener">Podcast ↗</a>
+        </nav>
+        <div class="nav-social">
+          <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="https://www.linkedin.com/in/nsmccarty/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:nsmccarty3@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <div class="content">
+      <main>
+        <a href="../essays.html" class="back-link">&larr; Essays</a>
+
+        <div class="post-header">
+          <h1>Storing a Movie in Living Bacteria</h1>
+          <p class="post-meta">
+            <strong>Niko McCarty</strong> &middot; August 6, 2023 &middot; 3 min read &middot; <a href="https://x.com/NikoMcCarty/status/1688299955474018306" target="_blank" rel="noopener">First posted on X</a>
+          </p>
+          <div class="translate-widget">
+            <button type="button" class="translate-toggle" aria-expanded="false" aria-controls="google_translate_element">Read in another language &rarr;</button>
+            <div id="google_translate_element" hidden></div>
+          </div>
+
+        </div>
+
+        <div class="post-body">
+
+          <p><em>From my 2023 series on great synthetic biology papers.</em></p>
+
+          <p>&#8220;CRISPR&#8211;Cas encoding of a digital movie into the genomes of a population of living bacteria,&#8221; by Shipman et al. (2017).</p>
+
+          <p>This is the GIF that made synthetic biology go viral. But how did it actually happen?</p>
+
+          <figure>
+            <video src="../images/notes/movie-in-bacteria/1.mp4" poster="../images/notes/movie-in-bacteria/1.webp" controls loop muted playsinline preload="none" aria-label="The original images (left) and the version reconstructed from bacteria (right). From Shipman et al. (2017)."></video>
+            <figcaption>The original images (left) and the version reconstructed from bacteria (right). From Shipman et al. (2017).</figcaption>
+          </figure>
+
+          <hr>
+
+          <p>DNA is an incredible way to store information.</p>
+
+          <p>It is information dense (it can store nearly 1.5 terabits per square millimeter of space, 800-times more dense than a hard drive) and extremely durable (last year, scientists sequenced a 2.4 million-year-old DNA sequence from an ice sheet in Greenland.)</p>
+
+          <p>Another way to think about this, from my prior essay: &#8220;a coffee mug filled with nucleic acids could store all the data produced in the last two years.&#8221;</p>
+
+          <p>Despite the promise of DNA storage, this 2017 paper is the first demonstration of a movie being encoded in a living cell. The video itself is a recreation of Eadweard Muybridge&#8217;s running horse movie, which was made by stitching together still images in the late 1800s.</p>
+
+          <p>But how was it made?</p>
+
+          <hr>
+
+          <p>To encode a video inside of living cells, we must first make the DNA.</p>
+
+          <p>DNA includes four letters, or nucleotides: A, T, G, and C. Each letter can be used to encode a distinct color, such as white, light gray, dark gray, or black. That is four colors in total; one for each letter. It is possible to encode more colors if you use pairs or triplets of nucleotides.</p>
+
+          <p>So that&#8217;s our colors sorted. But how do we know which color goes where in the image? In other words, how do we encode spatial information in DNA?</p>
+
+          <p>The secret is that DNA itself contains spatial information. We often say things like, &#8220;Gene A is encoded on Chromosome 6,&#8221; or &#8220;Gene B is located upstream of Gene C.&#8221;</p>
+
+          <p>We can take advantage of DNA&#8217;s natural spacing to encode our video.</p>
+
+          <p>If you wanted to encode a 50 x 50 pixel image in DNA, for example, you would first map out the color of each pixel. Let&#8217;s say A = white, T = light gray, and so on. Then, you would synthesize a DNA strand, 50 letters long, for each row in the image. Next, you would insert these DNA strands into the genome in the order of their rows, such that the sequence located furthest upstream corresponds to row 0, and the strand located furthest downstream in the genome corresponds to row 49.</p>
+
+          <p>The challenge, of course, is getting the DNA snippets into the genome in the correct order, so that this spatial information is preserved. But there&#8217;s an easy way to do that, too.</p>
+
+          <hr>
+
+          <p>If you insert all the strands into the genome at random places, there will be no way to read them back out and reconstruct the image. The spatial information will be lost.</p>
+
+          <p>But there is a solution for this. In a 2016 Science paper, Shipman and co. figured out a clever way to insert DNA into the genome in a specific order. This technology has made all the difference for embedding videos in DNA. (<a href="https://www.science.org/doi/10.1126/science.aaf1175" target="_blank" rel="noopener">science.org</a>)</p>
+
+          <p>The 2016 paper shows that two proteins, called Cas1 and Cas2, can grab onto snippets of DNA that are electroporated into cells (literally, a pulse of electricity forces DNA into the cell) and then integrate them in the genome. These special proteins ALWAYS insert DNA in the same location, such that the first DNA snippet is inserted at position 0. A second DNA snippet is inserted at position 0, and the first DNA snippet moves to position 1. And so on.</p>
+
+          <p>After Cas1 and Cas2 have inserted dozens or hundreds of DNA strands into the genome, the final outcome is that the DNA snippet located furthest from position 0 must have been the first one to be acquired by the cells!</p>
+
+          <p>For the 2017 paper, Shipman synthesized all the DNA needed to encode the various pixels for each frame in the running horse movie. He then &#8220;shocked&#8221; this DNA into a population of cells. These cells took in the DNA snippets, embedded them in their genomes, and went about their day as if little had happened. When the researchers later sequenced these DNA arrays and averaged the results over millions of cells, the team was able to retrieve the video&#8217;s information with &gt;90% overall accuracy.</p>
+
+          <p>This paper is a beautiful demonstration of how a simple discovery (DNA acquisition via Cas1 and Cas2) can be used to capture and inspire people&#8217;s imagination. I like it a lot.</p>
+
+        </div>
+      </main>
+
+      <footer>
+        <form class="bd-form" action="https://buttondown.com/api/emails/embed-subscribe/nikomc" method="post">
+          <p class="bd-title">Subscribe by email</p>
+          <p class="bd-note">Frequent writing on underrated ideas in biotechnology.</p>
+          <div class="bd-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Niko McCarty</span>
+          <span>
+            <a href="mailto:nsmccarty3@gmail.com">Email</a> &middot;
+            <a href="https://x.com/NikoMcCarty" target="_blank" rel="noopener">Twitter</a> &middot;
+            <a href="../feed.xml">RSS</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+    (function(){
+      var btn = document.querySelector('.translate-toggle');
+      var box = document.getElementById('google_translate_element');
+      if (!btn || !box) return;
+      var loaded = false;
+      btn.addEventListener('click', function(){
+        var open = box.hasAttribute('hidden') ? false : true;
+        if (open) {
+          box.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+          document.body.appendChild(s);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

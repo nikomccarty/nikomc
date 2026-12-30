@@ -473,6 +473,30 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 
 #search-input:focus { border-color: var(--muted); }
 
+.post-filter { display: flex; gap: 0.4rem; }
+
+.post-filter button {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.2;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+}
+
+.post-filter button:hover { color: var(--text); border-color: var(--muted); }
+
+.post-filter button[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.post-title .post-tag { margin-left: 0.35em; }
+
 /* ============================================================
    About page
    ============================================================ */

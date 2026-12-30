@@ -15,6 +15,7 @@ Static HTML/CSS/JS personal site for Niko McCarty — writer on biology. No buil
 ## Site structure
 
 - `essays/` — all essays, long and short; `essays.html` is the single archive
+- `notes/` — long posts first published on X, copied from the X archive on 2026-12-30. Listed in `essays.html` with `data-tag="x"` and a "From X" label; the filter there shows or hides them. They stay out of the homepage list and the RSS feed, which only read essays. Images are in `images/notes/`
 - `manifesto/` — "Big Ideas" individual pages
 - `drafts/` — hidden work-in-progress files (not linked from any listing)
 - `images/essays/` — essay images, organized by slug subfolder

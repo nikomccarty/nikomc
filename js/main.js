@@ -61,7 +61,8 @@
   }
 
   /* --------------------------------------------------------
-     Text search on the archive page (essays.html).
+     Text search and the All / Essays / From X filter on the
+     archive page (essays.html). essays.html#x opens on From X.
   -------------------------------------------------------- */
   var searchInput = document.getElementById('search-input');
   var postList    = document.getElementById('post-list');
@@ -70,6 +71,9 @@
   if (postList) {
     var items = Array.prototype.slice.call(postList.querySelectorAll('li[data-tag]'));
 
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('#post-filter button'));
+    var filter = 'all';
+
     function applySearch() {
       var query   = searchInput ? searchInput.value.toLowerCase().trim() : '';
       var visible = 0;
@@ -77,7 +81,8 @@
       items.forEach(function (li) {
         var title = (li.getAttribute('data-title') || '').toLowerCase();
         var text  = li.textContent.toLowerCase();
-        var match = !query || title.indexOf(query) !== -1 || text.indexOf(query) !== -1;
+        var match = (filter === 'all' || li.getAttribute('data-tag') === filter) &&
+          (!query || title.indexOf(query) !== -1 || text.indexOf(query) !== -1);
 
         li.style.display = match ? '' : 'none';
         if (match) visible++;
@@ -92,7 +97,30 @@
       searchInput.addEventListener('input', applySearch);
     }
 
-    applySearch();
+    function setFilter(name) {
+      filter = name;
+      filterButtons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === name));
+      });
+      applySearch();
+    }
+
+    function filterFromHash() {
+      var name = window.location.hash.slice(1);
+      var known = filterButtons.some(function (b) { return b.getAttribute('data-filter') === name; });
+      setFilter(known ? name : 'all');
+    }
+
+    filterButtons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var name = b.getAttribute('data-filter');
+        setFilter(name);
+        history.replaceState(null, '', name === 'all' ? window.location.pathname : '#' + name);
+      });
+    });
+
+    window.addEventListener('hashchange', filterFromHash);
+    filterFromHash();
   }
 
   /* --------------------------------------------------------
@@ -156,7 +184,7 @@
   if (homeList) {
     fetch('essays.html').then(function (r) { return r.text(); }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html');
-      var items = Array.prototype.slice.call(doc.querySelectorAll('#post-list li[data-tag]'), 0, 5);
+      var items = Array.prototype.slice.call(doc.querySelectorAll('#post-list li[data-tag="essay"]'), 0, 5);
       items.forEach(function (li) {
         homeList.appendChild(document.importNode(li, true));
       });
@@ -169,7 +197,7 @@
      Active nav link — posts in /essays/ highlight "Essays".
      Top-level pages set class="active" in markup.
   -------------------------------------------------------- */
-  if (nav && window.location.pathname.indexOf('/essays/') !== -1) {
+  if (nav && /\/(essays|notes)\//.test(window.location.pathname)) {
     nav.querySelectorAll('a[href$="essays.html"]').forEach(function (a) {
       a.classList.add('active');
     });
