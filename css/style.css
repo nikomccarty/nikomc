@@ -20,9 +20,9 @@
   --panel:         #f3efe5;
   --accent:        #e3120b;
 
-  /* Same type as the Buttondown emails: Georgia for reading, Helvetica for labels */
+  /* Essays use paulgraham.com's Verdana; Georgia for menus and lists, Helvetica for labels */
   --font-serif:    Georgia, 'Times New Roman', Times, serif;
-  --font-prose:    var(--font-serif);
+  --font-prose:    Verdana, Geneva, Tahoma, sans-serif;
   --font-sans:     'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono:     'Courier New', Courier, monospace;
 
@@ -30,8 +30,9 @@
   --sidebar-w:     160px;
   --sidebar-gap:   3rem;
 
-  /* Main prose column */
-  --prose-w:       620px;
+  /* Main prose column: paulgraham.com sets 13px text in a 435px column.
+     This is the same shape, about 62 characters a line, scaled up to 18px. */
+  --prose-w:       602px;
 
   /* Sidenote column hanging off the right of prose */
   --sidenote-w:    200px;
@@ -516,10 +517,11 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 }
 
 .post-header h1 {
-  font-size: clamp(1.9rem, 4.6vw, 2.55rem);
+  font-family: var(--font-prose);
+  font-size: clamp(1.5rem, 3.8vw, 1.9rem);
   font-weight: bold;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   margin-bottom: 0.9rem;
   color: var(--text);
   text-wrap: balance;
@@ -546,12 +548,12 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 }
 
 /* ============================================================
-   Post body — matches the Buttondown emails
+   Post body — type from paulgraham.com, colours from Buttondown
    ============================================================ */
 .post-body {
-  font-family: var(--font-serif);
-  font-size: 1.06rem;       /* ~19px at 18px base */
-  line-height: 1.62;
+  font-family: var(--font-prose);
+  font-size: 1rem;          /* 18px; 17px on phones */
+  line-height: 1.55;
   color: var(--text);
   overflow-wrap: break-word;   /* long web addresses wrap on phones */
   max-width: var(--prose-w);
@@ -578,7 +580,8 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 
 .post-body h1,
 .post-body h2 {
-  font-size: 1.45rem;
+  font-family: var(--font-prose);
+  font-size: 1.2rem;
   font-weight: bold;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -589,8 +592,8 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 
 .post-body h3,
 .post-body h4 {
-  font-family: var(--font-sans);
-  font-size: 1.02rem;
+  font-family: var(--font-prose);
+  font-size: 1rem;
   font-weight: bold;
   margin-top: 1.7em;
   margin-bottom: 0.4em;
@@ -784,10 +787,10 @@ iframe.goog-te-banner-frame,
   clear: right;
   margin-right: calc(-1 * (var(--sidenote-w) + var(--sidenote-gap)));
   width: var(--sidenote-w);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   line-height: 1.5;
   color: var(--muted);
-  font-family: var(--font-serif);
+  font-family: var(--font-prose);
   margin-top: 0.3rem;
   padding-left: 0.9rem;
   border-left: 1px solid var(--border);
@@ -1222,7 +1225,7 @@ footer a:hover { text-decoration: underline; }
     gap: 0.5rem;
     font-size: 0.8rem;
     color: var(--muted);
-    font-family: var(--font-serif);
+    font-family: var(--font-prose);
     line-height: 1.5;
   }
 
