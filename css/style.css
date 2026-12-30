@@ -473,29 +473,17 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 
 #search-input:focus { border-color: var(--muted); }
 
-.post-filter { display: flex; gap: 0.4rem; }
-
-.post-filter button {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.2;
-  color: var(--muted);
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 0.45rem 0.6rem;
-  cursor: pointer;
+/* X logo after the titles of posts first published on X */
+.x-mark {
+  display: inline-block;
+  width: 0.68em;
+  height: 0.68em;
+  margin-left: 0.3em;
+  background: var(--muted);
+  -webkit-mask: var(--x-logo) center / contain no-repeat;
+  mask: var(--x-logo) center / contain no-repeat;
+  --x-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E");
 }
-
-.post-filter button:hover { color: var(--text); border-color: var(--muted); }
-
-.post-filter button[aria-pressed="true"] {
-  color: var(--bg);
-  background: var(--text);
-  border-color: var(--text);
-}
-
-.post-title .post-tag { margin-left: 0.35em; }
 
 /* ============================================================
    About page
@@ -1340,7 +1328,7 @@ footer a:hover { text-decoration: underline; }
 
   /* Post list */
   .post-list li { flex-wrap: wrap; gap: 0.2rem; }
-  .post-list .post-date { min-width: unset; }
+  .post-list .post-date { min-width: unset; width: 100%; }
 
   /* Link card grid: 2 columns on tablet/mobile */
   .link-grid { grid-template-columns: repeat(2, 1fr); }

@@ -61,9 +61,7 @@
   }
 
   /* --------------------------------------------------------
-     Text search and the Essays / From X / All filter on the
-     archive page (essays.html). It opens on Essays;
-     essays.html#x opens on From X, and #all on everything.
+     Text search on the archive page (essays.html).
   -------------------------------------------------------- */
   var searchInput = document.getElementById('search-input');
   var postList    = document.getElementById('post-list');
@@ -72,9 +70,6 @@
   if (postList) {
     var items = Array.prototype.slice.call(postList.querySelectorAll('li[data-tag]'));
 
-    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('#post-filter button'));
-    var filter = 'essay';
-
     function applySearch() {
       var query   = searchInput ? searchInput.value.toLowerCase().trim() : '';
       var visible = 0;
@@ -82,8 +77,7 @@
       items.forEach(function (li) {
         var title = (li.getAttribute('data-title') || '').toLowerCase();
         var text  = li.textContent.toLowerCase();
-        var match = (filter === 'all' || li.getAttribute('data-tag') === filter) &&
-          (!query || title.indexOf(query) !== -1 || text.indexOf(query) !== -1);
+        var match = !query || title.indexOf(query) !== -1 || text.indexOf(query) !== -1;
 
         li.style.display = match ? '' : 'none';
         if (match) visible++;
@@ -98,30 +92,7 @@
       searchInput.addEventListener('input', applySearch);
     }
 
-    function setFilter(name) {
-      filter = name;
-      filterButtons.forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === name));
-      });
-      applySearch();
-    }
-
-    function filterFromHash() {
-      var name = window.location.hash.slice(1);
-      var known = filterButtons.some(function (b) { return b.getAttribute('data-filter') === name; });
-      setFilter(known ? name : 'essay');
-    }
-
-    filterButtons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var name = b.getAttribute('data-filter');
-        setFilter(name);
-        history.replaceState(null, '', name === 'essay' ? window.location.pathname : '#' + name);
-      });
-    });
-
-    window.addEventListener('hashchange', filterFromHash);
-    filterFromHash();
+    applySearch();
   }
 
   /* --------------------------------------------------------
