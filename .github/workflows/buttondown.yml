@@ -1,0 +1,48 @@
+# Copies new Buttondown emails to the website as essays.
+# The work is done by scripts/import-buttondown.py. To run it right away:
+# GitHub > Actions > Copy Buttondown emails > Run workflow.
+name: Copy Buttondown emails
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: buttondown
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Copy new emails
+        id: copy
+        run: python3 scripts/import-buttondown.py
+        continue-on-error: true
+
+      - name: Save to the website
+        run: |
+          python3 generate-feed.py
+          git add essays essays.html images/essays feed.xml scripts/buttondown-imported.json
+          if git diff --cached --quiet; then
+            echo "Nothing to save"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Copy new essays from Buttondown"
+          git pull --rebase
+          git push
+
+      - name: Report an email that could not be copied
+        if: steps.copy.outcome == 'failure'
+        run: |
+          echo "::error::An email was not copied to the website. The reason is in the 'Copy new emails' step."
+          exit 1

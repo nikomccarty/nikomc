@@ -22,6 +22,7 @@ Static HTML/CSS/JS personal site for Niko McCarty — writer on biology. No buil
 - `js/main.js` — theme toggle, mobile sidenotes, homepage recent posts, search
 - `generate-feed.py` — builds `feed.xml` from `essays.html`; Netlify runs it on every push
 - `netlify/edge-functions/feed.js` — adds Buttondown-only emails to `/feed.xml` when it is requested
+- `scripts/import-buttondown.py` — copies new public Buttondown emails to `essays/` and `essays.html`; GitHub runs it every 15 minutes (`.github/workflows/buttondown.yml`). Each email is copied once, so edit the website copy freely. Start date, skipped emails and problems are in `scripts/buttondown-imported.json`
 - `_redirects` — old addresses (`/shortform` goes to `/essays`)
 
 ## Key conventions
@@ -30,6 +31,8 @@ Static HTML/CSS/JS personal site for Niko McCarty — writer on biology. No buil
 1. Copy `essays/_template.html`, which has the Asimov Press banner, header, byline and signup form
 2. Add a `<li>` entry at the top of the list in `essays.html` (keep it newest first)
 3. The homepage and the RSS feed both read `essays.html`, so nothing else needs updating
+
+New Buttondown emails are added automatically, so run `git pull` before editing. `essays/_template.html` is also the frame for those pages: keep its `TITLE`, `DATE &middot; X min read` and `post-body` markers.
 
 **Hiding an essay:** Remove the listing entry and the back-link. File remains accessible by direct URL.
 

@@ -138,10 +138,13 @@ def build_item(date, path, title):
         raise SystemExit(f"{path}: no essay text found")
     # Midday, so the date reads the same in American and European time zones
     when = datetime.strptime(date, "%Y.%m.%d").replace(hour=12, tzinfo=timezone.utc)
+    # Essays copied from Buttondown keep its id, so RSS readers do not show them twice
+    copied = re.search(r'<meta name="buttondown-guid" content="([^"]+)"', page)
+    guid = html.escape(html.unescape(copied[1]), quote=False) if copied else link
     return when, f"""    <item>
       <title>{html.escape(plain(title), quote=False)}</title>
       <link>{link}</link>
-      <guid isPermaLink="true">{link}</guid>
+      <guid isPermaLink="true">{guid}</guid>
       <description>{html.escape(meta_description(page), quote=False)}</description>
       <content:encoded><![CDATA[{content}]]></content:encoded>
       <pubDate>{rfc822(when)}</pubDate>

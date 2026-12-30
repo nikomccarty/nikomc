@@ -632,6 +632,15 @@ h3 { font-size: 1rem;    margin-bottom: 0.4rem; margin-top: 1.8rem; }
 }
 
 .post-body figure { margin: 2rem 0; }
+.post-body figure img { margin: 0 auto; }
+
+.post-body iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 2rem 0;
+  border: 0;
+}
 
 .post-body figcaption {
   font-family: var(--font-sans);

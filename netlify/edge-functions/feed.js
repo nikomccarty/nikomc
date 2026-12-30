@@ -24,10 +24,13 @@ const unescapeXml = (s) => s
 const words = (title) => new Set(
   unescapeXml(title).toLowerCase().replace(/[’']/g, '').match(/[a-z0-9]+/g) || []);
 
-// Same post if nearly all the words in the two titles match
+// Same post if nearly all the words in the two titles match. A different number
+// means a different post, as in "Part I" and "Part II".
 const sameTitle = (a, b) => {
   const x = words(a), y = words(b);
   if (!x.size || !y.size) return false;
+  const differs = [...x].filter((w) => !y.has(w)).concat([...y].filter((w) => !x.has(w)));
+  if (differs.some((w) => /^(\d+|[ivx]+)$/.test(w))) return false;
   const shared = [...x].filter((w) => y.has(w)).length;
   return shared / Math.max(x.size, y.size) >= 0.8;
 };
@@ -70,7 +73,7 @@ export const merge = (siteXml, buttondownXml) => {
   const added = itemsOf(buttondownXml).filter((b) => {
     const title = field(b, 'title');
     return !HIDDEN.includes(unescapeXml(title).toLowerCase()) && !site.some((s) =>
-      sameLink(field(s, 'link'), field(b, 'link')) || sameTitle(field(s, 'title'), title));
+      field(s, 'guid') === field(b, 'guid') || sameLink(field(s, 'link'), field(b, 'link')) || sameTitle(field(s, 'title'), title));
   }).map(toItem);
   if (!added.length) return siteXml;
 
