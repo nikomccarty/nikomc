@@ -23,7 +23,7 @@ Static HTML/CSS/JS personal site for Niko McCarty — writer on biology. No buil
 - `js/main.js` — theme toggle, mobile sidenotes, homepage recent posts, search
 - `generate-feed.py` — builds `feed.xml` from `essays.html`; Netlify runs it on every push
 - `netlify/edge-functions/feed.js` — adds Buttondown-only emails to `/feed.xml` when it is requested
-- `scripts/import-buttondown.py` — copies new public Buttondown emails to `essays/` and `essays.html`; GitHub runs it every 15 minutes (`.github/workflows/buttondown.yml`). Each email is copied once, so edit the website copy freely. Start date, skipped emails and problems are in `scripts/buttondown-imported.json`
+- `scripts/import-buttondown.py` — copies new public Buttondown emails to `essays/` and `essays.html`. Netlify runs it on every build, and a Buttondown webhook starts a build when an email goes out. GitHub also runs it every few hours (`.github/workflows/buttondown.yml`) to save the essay in this repository. Each email is copied once, so edit the website copy freely. Start date, skipped emails and problems are in `scripts/buttondown-imported.json`
 - `_redirects` — old addresses (`/shortform` goes to `/essays`)
 
 ## Key conventions

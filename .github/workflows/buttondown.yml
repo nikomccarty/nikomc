@@ -1,4 +1,6 @@
-# Copies new Buttondown emails to the website as essays.
+# Saves new Buttondown emails in this repository as essays. Netlify normally puts
+# them on the site first (see netlify.toml); this keeps a permanent copy, and
+# publishes any that Netlify missed.
 # The work is done by scripts/import-buttondown.py. To run it right away:
 # GitHub > Actions > Copy Buttondown emails > Run workflow.
 name: Copy Buttondown emails
@@ -37,7 +39,15 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Copy new essays from Buttondown"
+          # Publishing again costs Netlify credits, so skip it if every new essay is already live
+          message="Copy new essays from Buttondown [skip netlify]"
+          for page in $(git diff --cached --name-only --diff-filter=A -- 'essays/*.html'); do
+            status=$(curl -sL -o /dev/null -w '%{http_code}' --max-time 20 "https://nikomc.com/$page" || true)
+            if [ "$status" != "200" ]; then
+              message="Copy new essays from Buttondown"
+            fi
+          done
+          git commit -m "$message"
           git pull --rebase
           git push
 

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Copy new Buttondown emails to the website as essays.
 
-GitHub runs this every 15 minutes (.github/workflows/buttondown.yml). It reads
-the public Buttondown feed, so it needs no password or key. For each email that
+Two things run this. Netlify runs it on every build (netlify.toml), and Buttondown
+starts a build whenever an email goes out, so the essay is live within minutes.
+GitHub also runs it on a schedule (.github/workflows/buttondown.yml), which saves
+the essay in the repository and catches anything Netlify missed. It reads the
+public Buttondown feed, so it needs no password or key. For each email that
 is not on the site yet it writes essays/SLUG.html, saves the images, and adds
 the essay to essays.html. Each email is copied once: later edits on the website
 are never overwritten, and an essay deleted from the site does not come back.
@@ -19,6 +22,7 @@ fails the run once, so GitHub sends one alert, and is retried quietly after that
 import argparse
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -26,7 +30,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -38,6 +42,7 @@ SITE = "https://nikomc.com"
 TIMEZONE = ZoneInfo("America/Los_Angeles")
 WORDS_PER_MINUTE = 230
 MAX_IMAGE = 20 * 1024 * 1024
+FEED_WAIT = 180            # seconds to wait for a just-sent email to reach the feed
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "scripts" / "buttondown-imported.json"
@@ -441,7 +446,7 @@ def archive_titles(archive):
     return [html.unescape(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'class="post-title"><a href="essays/[^>]*>(.*?)</a>', archive)]
 
 
-def make_slug(link, title):
+def make_slug(link, title, guid):
     match = re.search(r"/archive/([^/?#]+)", link)
     raw = match[1] if match else title
     raw = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode().lower()
@@ -449,9 +454,12 @@ def make_slug(link, title):
     if not slug:
         raise ValueError(f"no usable web address for {title!r}")
     candidate, n = slug, 2
-    while (ROOT / "essays" / f"{candidate}.html").exists():
+    while True:
+        page = ROOT / "essays" / f"{candidate}.html"
+        # A page left over from an earlier build of this same email is replaced, not numbered
+        if not page.exists() or f'name="buttondown-guid" content="{attribute(guid)}"' in page.read_text(encoding="utf-8"):
+            return candidate
         candidate, n = f"{slug}-{n}", n + 1
-    return candidate
 
 
 # ---------- Main ----------
@@ -482,7 +490,7 @@ def import_new(feed_xml, dry_run=False):
             continue
         try:
             files = {}
-            slug = make_slug(link, title)
+            slug = make_slug(link, title, guid)
             content = Converter(body, slug, image_saver(files)).convert()
             if not content:
                 raise ValueError("the email has no text")
@@ -515,13 +523,31 @@ def import_new(feed_xml, dry_run=False):
     return copied, failed
 
 
+def has_recent_email(feed_xml, now=None):
+    """True if the newest email in the feed went out in the last hour."""
+    dates = [parsedate_to_datetime(i.findtext("pubDate")) for i in ET.fromstring(feed_xml).iter("item")]
+    return bool(dates) and max(dates) > (now or datetime.now(timezone.utc)) - timedelta(hours=1)
+
+
+def fetch_feed():
+    """Read the feed. If Buttondown started this build, give a just-sent email time to appear."""
+    feed = fetch(FEED, 50 * 1024 * 1024)[0]
+    if any(name.startswith("INCOMING_HOOK_") for name in os.environ):      # set by Netlify build hooks
+        deadline = time.monotonic() + FEED_WAIT
+        while not has_recent_email(feed) and time.monotonic() < deadline:
+            print("The new email is not in the feed yet; checking again in 15 seconds", flush=True)
+            time.sleep(15)
+            feed = fetch(FEED, 50 * 1024 * 1024)[0]
+    return feed
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--feed", help="read a saved feed file instead of Buttondown (for testing)")
     args = parser.parse_args()
     try:
-        feed = Path(args.feed).read_bytes() if args.feed else fetch(FEED, 50 * 1024 * 1024)[0]
+        feed = Path(args.feed).read_bytes() if args.feed else fetch_feed()
     except urllib.error.HTTPError as error:
         if error.code < 500 and error.code != 429:
             raise                       # the feed has moved or been switched off: worth an alert

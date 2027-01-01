@@ -1,5 +1,6 @@
-# Every push to main rebuilds feed.xml from essays.html, then publishes the site.
-# If the feed script fails, the site still publishes with the last committed feed.
+# Every push to main, and every email sent from Buttondown, starts a build. It copies
+# new emails to the site as essays, rebuilds feed.xml from essays.html, and publishes.
+# If either script fails, the site still publishes without that step.
 [build]
-  command = "python3 generate-feed.py || echo 'feed.xml was not rebuilt'"
+  command = "(python3 scripts/import-buttondown.py || echo 'New emails were not copied') && (python3 generate-feed.py || echo 'feed.xml was not rebuilt')"
   publish = "."
